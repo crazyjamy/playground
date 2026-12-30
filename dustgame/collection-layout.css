@@ -1,0 +1,682 @@
+#collectionPanel .sky-archive h2 small{color:var(--color-text-secondary);font-size:var(--type-metadata)}
+#storagePanel .inventory-shelf-card{gap:0}
+#storagePanel .inventory-card-header{margin-bottom:var(--space-related);flex-wrap:nowrap}
+#storagePanel .inventory-card-identity{min-width:0;overflow-wrap:anywhere}
+#storagePanel .inventory-shelf-card details{border-top:0;margin-top:var(--space-related)}
+#storagePanel .inventory-card-header .button:disabled{flex:none;white-space:nowrap}
+#storagePanel .inventory-card-header .button:enabled,
+#storagePanel .storage-actions [data-take-out]{
+  flex:none;width:var(--size-reading-target);min-height:var(--size-reading-target);padding:0;
+}
+#storagePanel :is(.inventory-card-header .button,[data-take-out]) .ui-icon{width:1.25rem;height:1.25rem}
+#storagePanel .inventory-shelf-card details .shelf-growth{margin-top:var(--space-related)}
+
+#collectionPanel #postcardKindPanel .chapter-list-row b{overflow-wrap:anywhere}
+#modal .album-portrait{display:flex;justify-content:center;gap:var(--space-related);margin-block:var(--space-section)}
+#modal .album-portrait>*{width:clamp(4rem,22vw,6rem);height:auto}
+#collectionPanel #postcardKindPanel .record-art{display:flex;flex:none;align-items:center;gap:0}
+#collectionPanel #postcardKindPanel .record-art>*{width:var(--size-reading-target);height:auto}
+#collectionPanel #postcardKindPanel .record-art>*+*{margin-inline-start:calc(-1 * var(--space-action))}
+
+#main .dust-room .room-guest{min-width:var(--size-reading-target);min-height:var(--size-reading-target);background:var(--color-surface-panel);border-color:var(--color-reward)}
+#main .room-guest>span:last-child{top:auto;bottom:calc(-1 * var(--space-action));left:50%;right:auto;transform:translateX(-50%);color:var(--color-reward);background:var(--color-surface-raised);border-radius:var(--radius-pill);padding:var(--space-caption) var(--space-related);font-size:var(--type-metadata);white-space:nowrap}
+#modal .guest-story{display:grid;gap:var(--space-action);text-align:start;justify-items:stretch}
+#modal .guest-story :is(h3,p){margin:0}
+#modal .guest-story h3{font-size:var(--type-item-title)}
+#modal .guest-story .detail-link{min-height:var(--size-reading-target)}
+
+#main .room-placement .zone-switch{width:auto;display:flex;align-items:center;gap:var(--space-caption);padding-inline:var(--space-action);min-height:var(--size-reading-target);font-size:var(--text-label);color:var(--color-text-primary)}
+#main .zone-switch .ui-icon{width:var(--text-body);height:var(--text-body)}
+#main .room-placement:has(.zone-switch)>small{display:none}
+#modal .zone-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-panel);text-align:start}
+#modal .zone-panel :is(h3,p){margin:0}
+#modal .zone-panel h3{font-size:var(--type-item-title)}
+#modal .zone-panel .detail-link{min-height:var(--size-reading-target)}
+#modal .zone-choice{display:grid;grid-template-columns:var(--size-reading-target) minmax(0,1fr) auto;align-items:center;gap:var(--space-action);padding-block:var(--space-related);cursor:pointer;overflow-wrap:anywhere}
+#modal .zone-choice [aria-hidden]>*{width:100%;height:auto;display:block}
+#modal .zone-choice input{width:var(--text-title);height:var(--text-title);accent-color:var(--color-action-primary)}
+#modal .zone-select{display:grid;gap:var(--space-related)}
+#modal .zone-select :is(select,input){width:100%;min-height:var(--size-reading-target);background:var(--color-surface-raised);color:var(--color-text-primary);border:1px solid var(--color-border-subtle);border-radius:var(--radius-field);padding-inline:var(--space-action);font:inherit}
+#modal .zone-move {
+  height: 100%;
+  min-height: 16rem;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+#modal .zone-items {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#modal .zone-choice small { display: block; }
+
+#main .zone-switch span{max-width:7em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modal .zone-actions{display:grid;grid-template-columns:auto 1fr;gap:var(--space-action)}
+#modal .zone-panel :is(input,select){box-sizing:border-box;min-width:0}
+#modal .zone-panel b,#modal .gl-preview small{overflow-wrap:anywhere}
+
+#modal .my-sky{position:relative;width:100%;aspect-ratio:2;overflow:hidden;border-radius:var(--radius-field);background:radial-gradient(ellipse at 38% 80%,#503c77,transparent 68%),linear-gradient(140deg,#11152e,#223b5a);color:#ffedbe}
+#modal .my-sky>svg{width:100%;height:100%}
+#modal .my-sky>span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:15%;aspect-ratio:1;filter:drop-shadow(0 0 6px #ffe6ae88)}
+#modal .my-sky .dust-art,#modal .sky-stars .dust-art{display:block;width:100%;height:auto;aspect-ratio:1}
+#modal .sky-stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:var(--space-related)}
+#modal .sky-stars button{position:relative;display:grid;justify-items:center;align-content:start;gap:var(--space-caption);padding:var(--space-related);background:transparent;color:inherit;border:1px solid transparent;border-radius:var(--radius-field);overflow-wrap:anywhere}
+#modal .sky-stars .dust-art{width:38px}
+#modal .sky-stars button[aria-pressed=true]{border-color:var(--color-accent-highlight);background:var(--color-surface-raised)}
+#modal .sky-stars b{position:absolute;top:3px;right:5px}
+#modal .sky-stars button:disabled{opacity:.5}
+#modal .sky-label{overflow-wrap:anywhere;text-align:center}
+
+#modal .merge-zone{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:var(--text-meta);color:var(--color-text-secondary)}
+#modal [data-join-friend]{white-space:normal;overflow-wrap:anywhere;min-height:var(--size-reading-target)}
+dialog.save-conflict{box-sizing:border-box;width:min(90vw,24rem);padding:var(--space-panel);color:var(--color-text-primary);background:var(--color-surface-raised);border:1px solid var(--color-border-subtle);border-radius:var(--radius-card)}
+dialog.save-conflict h2{margin:0;font-size:var(--type-item-title)}
+dialog.save-conflict p{font-size:var(--text-body);line-height:var(--line-height-155);word-break:keep-all}
+dialog.save-conflict::backdrop{background:var(--color-scrim)}
+
+/* Let translated labels wrap inside the existing grid tracks. */
+#main .theme-members button > small {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: var(--line-height-150);
+}
+#main .theme-members button { align-content: start; }
+/* English star names are longer than Korean ones; on narrow phones give each
+   member a wider track so names wrap between words instead of mid-word. */
+@media (max-width: 460px) {
+  html:lang(en) #main .theme-members { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  html:lang(en) #main .theme-members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#main #shopPanel .material-card > h3 {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 27rem) {
+  #main:lang(en) #shopPanel .shop-materials .material-card {
+    grid-template-columns: var(--size-furniture-art) minmax(0,1fr);
+    grid-template-areas: "art name" "art stock" ". buy";
+  }
+  #main:lang(en) #shopPanel .material-card > .button {
+    justify-self: start;
+    margin-block-start: var(--space-caption);
+  }
+}
+
+/* Constellation collection sections and their supporting text. */
+#collectionPanel .sky-archive {
+  gap: var(--space-section);
+}
+#collectionPanel .sky-archive > section + section {
+  margin-block-start: 0;
+}
+#collectionPanel .sky-archive > section > h2,
+#collectionPanel .sky-missing-section > h2 {
+  margin: 0 0 var(--space-related);
+}
+#collectionPanel .sky-archive + .sky-notebook {
+  margin-block-start: var(--space-section);
+}
+
+/* Shared typography and spacing for the four collection tabs. */
+#main #collectionPanel [data-section-title] {
+ font-weight:var(--type-weight-bold);
+ margin:0 0 var(--space-related);
+ overflow-wrap:anywhere;
+}
+#main #collectionPanel [data-section-title] small,
+#collectionPanel .shared-record-row small,
+#collectionPanel .sky-missing li small,
+#collectionPanel .theme-progress b {
+ font-size:var(--type-metadata);
+ line-height:var(--line-height-150);
+ font-weight:var(--type-weight-regular);
+ color:var(--color-text-secondary);
+}
+#collectionPanel [data-section-title] small {margin-inline-start:var(--space-caption)}
+#collectionPanel .collection-intro,
+#collectionPanel .theme-prize > span {
+ font-size:var(--text-body);
+ line-height:var(--line-height-160);
+ margin:0;
+}
+#collectionPanel .route-postcards,
+#collectionPanel .postcard-grid,
+#collectionPanel .theme-grid {margin:0}
+#collectionPanel .route-postcards + .postcard-controls,
+#collectionPanel > section:has(> .theme-grid) + section {margin-block-start:var(--space-section)}
+#collectionPanel .collection-intro + .theme-grid,
+#collectionPanel .collection-intro + .button {margin-block-start:var(--space-action)}
+#collectionPanel .theme-grid .theme-card {padding:var(--space-panel)}
+#collectionPanel .theme-card-title {gap:var(--space-action)}
+#collectionPanel .theme-card-title h2 {margin:0 0 var(--space-caption)}
+#collectionPanel .theme-prize .text-button {
+ font-size:var(--text-body);
+ min-height:var(--size-reading-target);
+ white-space:normal;
+}
+#main .collection-record-tabs button[role=tab] {
+ flex:1 0 auto;
+ font-size:var(--text-body);
+ line-height:var(--line-height-150);
+}
+#collectionPanel .album-filters.postcard-type-switch,
+#collectionPanel .dust-filters {
+ display:flex;
+ flex-wrap:wrap;
+ gap:var(--space-related);
+}
+#collectionPanel .album-filters.postcard-type-switch {
+ padding:0;
+ background:none;
+ border:0;
+ border-radius:var(--radius-flat);
+ scroll-margin-top:var(--space-panel);
+}
+#collectionPanel .album-filters.postcard-type-switch button,
+#main #collectionPanel .dust-filters button.filter-choice {
+ flex:1 0 auto;
+ min-width:var(--size-reading-target);
+ min-height:var(--size-reading-target);
+ font-size:var(--text-label);
+ font-weight:var(--type-weight-medium);
+ line-height:var(--line-height-150);
+ padding:var(--space-caption);
+ white-space:nowrap;
+}
+#main .collection-record-tabs button[role=tab][aria-selected=true],
+#main #collectionPanel .dust-filters button.filter-choice[aria-pressed=true],
+#collectionPanel .album-filters.postcard-type-switch button[aria-selected=true] {font-weight:var(--type-weight-bold)}
+#collectionPanel .album-filters.postcard-type-switch button {
+ /* 별 도감 필터와 같은 모양: 투명한 면, 선택하면 파란 테두리. */
+ padding-inline:var(--space-related);
+ border:1px solid var(--color-glass-edge);
+ border-radius:var(--radius-button);
+}
+#collectionPanel .album-filters.postcard-type-switch button[aria-selected=true] {
+ border-color:var(--color-brand-primary);
+ background:none;
+}
+#collectionPanel #postcardKindPanel .story-page-nav {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:var(--space-related);
+ margin-block-start:var(--space-panel);
+}
+#collectionPanel .story-page-nav small {white-space:nowrap}
+#modal .recipes .recipe small {white-space:normal;overflow-wrap:anywhere}
+
+#collectionPanel .dust-filters {margin-block-start:0}
+
+#main .collection-record-tabs {
+ flex-wrap:wrap;
+ column-gap:var(--space-related);
+ row-gap:0;
+}
+#collectionPanel .postcard-controls {
+ gap:var(--space-related);
+ border-bottom:0;
+ padding:0;
+ margin-block:0 var(--space-related);
+}
+#collectionPanel .postcard-place {flex:1 1 10rem;width:auto}
+#collectionPanel .postcard-place .select-field {width:100%;flex:auto}
+#dustFilterResults .dust-card {
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ min-height:0;
+ text-align:start;
+}
+#collectionPanel #postcardKindPanel .story-page-nav {flex-wrap:wrap}
+@media (min-width:48rem){
+ #main .collection-record-tabs button[role=tab],
+ #collectionPanel .album-filters.postcard-type-switch button {flex-grow:0}
+ #main .collection-record-tabs {column-gap:var(--space-panel)}
+ #collectionPanel .postcard-controls {justify-content:flex-start}
+ #collectionPanel .postcard-place {flex-grow:0;flex-basis:18rem}
+}
+
+@media (max-width:25rem) {
+ #collectionPanel .album-filters.postcard-type-switch button,
+ #collectionPanel .dust-filters button.filter-choice {padding-inline:var(--space-caption)}
+}
+@media (max-width:22rem) {
+ #collectionPanel .album-filters.postcard-type-switch {gap:var(--space-caption)}
+ #collectionPanel .album-filters.postcard-type-switch button {padding-inline:calc(var(--space-caption) / 2)}
+}
+#collectionPanel .shared-record-row:has(.record-art) {gap:var(--space-action)}
+
+/* Leave a gutter around feedback on the first and last row, too. */
+#main #collectionPanel .sky-archive-list { padding-inline: var(--space-panel); }
+#modal .sky-view .sky-record-rows,
+#main #collectionPanel .sky-archive-list,
+#main #collectionPanel :is(.sky-notes-group, .sky-missing-group) {
+  display: grid;
+  gap: var(--space-related);
+  padding-block: var(--space-related);
+}
+#modal .sky-view .sky-record-rows > button.chapter-list-row,
+#main #collectionPanel .sky-archive-list > button.chapter-list-row,
+#main #collectionPanel :is(.sky-notes-group, .sky-missing-group) > details[data-card-surface="row"] {
+  min-inline-size: 0;
+  border-block-start: 0;
+}
+#modal .sky-view .sky-record-rows > button.chapter-list-row,
+#main #collectionPanel .sky-archive-list > button.chapter-list-row,
+#main #collectionPanel :is(.sky-notes-group, .sky-missing-group) > details > summary.chapter-list-row {
+  box-sizing: border-box;
+  inline-size: calc(100% + 2 * var(--space-action-row-outset));
+  padding: var(--space-action) var(--space-action-row-outset);
+  border-radius: var(--radius-button);
+}
+#main #collectionPanel .sky-archive-list > button.chapter-list-row,
+#main #collectionPanel :is(.sky-notes-group, .sky-missing-group) > details > summary.chapter-list-row {
+  margin-inline: calc(0px - var(--space-action-row-outset));
+}
+#main #collectionPanel :is(.sky-notes-group, .sky-missing-group) > details > summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+/* T-23: 진행 수와 나리의 추천을 한 줄에 둔다. */
+#collectionPanel .section-head,
+#storagePanel .shelf-head {display:flex;align-items:center;justify-content:space-between;gap:var(--space-related)}
+#storagePanel .shelf-head h2 {margin:0}
+#storagePanel .shelf-head .detail-link {flex:none}
+#storagePanel .shelf-head h2 small {font-weight:var(--type-weight-regular);color:var(--color-text-secondary);white-space:nowrap}
+#storagePanel .inventory-shelf > h2 small {font-weight:var(--type-weight-regular)}
+.app-shell #storagePanel .shelf-count span {white-space:nowrap}
+.app-shell #storagePanel .shelf-count {margin:0;font-size:var(--text-body);line-height:var(--line-height-160);word-break:keep-all}
+#storagePanel .shelf-head:not(.species-shelf-head) {margin-block-end:var(--space-related)}
+:is(#collectionPanel .section-head, #storagePanel .shelf-head, #modal .species-page) .detail-link {min-height:var(--size-reading-target)}
+#storagePanel .species-shelf {display:grid;gap:var(--space-action)}
+#storagePanel .species-shelf :is(h2,h3)[data-section-title] {margin:0}
+#storagePanel .species-shelf-head h2:focus {outline:none}
+#storagePanel .species-shelf h3:not(:first-of-type) {margin-block-start:var(--space-related)}
+#modal .species-intro {display:grid;justify-items:center;gap:var(--space-related)}
+#modal .species-intro .dust-art {width:112px}
+#modal .species-page .species-intro p {margin:0;text-align:center;text-wrap:balance;word-break:keep-all}
+#modal .species-page > [data-species-stars] {position:sticky;bottom:0;z-index:1}
+
+/* T-23: 만난 별과 미발견 별이 같은 칸을 쓴다. 휴대폰은 네 칸, 넓은 화면은 칸 수만 늘린다. */
+#main #dustFilterResults .dust-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-related)}
+@media (min-width:40rem) {
+ #main #dustFilterResults .dust-grid {grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr))}
+}
+/* 모든 칸은 정사각형이다. 번호는 왼쪽 위에 얹고, 그림과 이름을 가운데 맞춘다. */
+#main #dustFilterResults .dust-tile {
+ position:relative;align-items:center;justify-content:center;gap:0;aspect-ratio:1;min-block-size:0;
+ padding:var(--space-caption);
+}
+#main #dustFilterResults .dust-tile .card-num {
+ position:absolute;inset:var(--space-caption) var(--space-related) auto;z-index:1;
+ display:flex;align-items:center;justify-content:space-between;font-size:var(--type-metadata);
+}
+#main #dustFilterResults .dust-tile .card-num .ui-icon {width:var(--text-body);height:var(--text-body);color:var(--color-reward)}
+#main #dustFilterResults .dust-tile .dust-art {width:50%;margin:var(--space-related) auto 0}
+/* 어린 별은 몸이 작게 그려지므로 실루엣과 비슷한 크기로 보이게 그림 칸을 키운다. */
+#main #dustFilterResults .dust-tile:not(.undiscovered) {justify-content:flex-end}
+#main #dustFilterResults .dust-tile:not(.undiscovered) .dust-art {width:68%;margin-block:0 calc(-1 * var(--space-caption))}
+#main #dustFilterResults .dust-tile .card-name {
+ max-width:100%;text-align:center;font-size:var(--text-label);font-weight:var(--type-weight-semibold);
+ line-height:var(--line-height-140);word-break:keep-all;overflow-wrap:anywhere;
+}
+/* 영어 이름은 단어가 길어 한 단계 작게 쓰고, 넘치면 하이픈으로 나눈다. */
+@media (max-width:39.99rem) {
+ #main:lang(en) #dustFilterResults .dust-tile {padding-inline:0}
+ #main:lang(en) #dustFilterResults .dust-tile:not(.undiscovered) .dust-art {width:56%}
+ #main:lang(en) #dustFilterResults .dust-tile .card-name {font-size:var(--text-caption);-webkit-hyphens:auto;hyphens:auto;line-height:var(--line-height-120)}
+}
+
+/* 조합 재료 창: 재료 12가지를 접지 않고 보여 주고, 결과와 큰 버튼 하나는 아래에 붙여 둔다. */
+#modal .mix-dialog .mix-tools {display:flex;align-items:center;justify-content:space-between;gap:var(--space-related);margin-block-end:var(--space-panel);min-height:var(--size-reading-target)}
+#modal .mix-dialog .mix-tools .text-button {display:inline-flex;flex:none;width:auto;height:auto;margin:0;padding-inline:0;white-space:nowrap;background:none;align-items:center;gap:var(--space-caption);min-height:var(--size-reading-target);font-size:var(--text-body);line-height:var(--line-height-160)}
+#modal .mix-target {display:flex;align-items:center;gap:var(--space-related);min-height:var(--size-reading-target);margin:0;padding:0 var(--space-action) 0 var(--space-related);color:var(--color-text-primary);background:none;border:1px solid var(--color-reward-border);border-radius:var(--radius-card);text-align:start}
+#modal .mix-target[aria-pressed="true"] {background:var(--color-button-accent);border-color:var(--color-button-on-accent)}
+#modal .mix-target .dust-art {width:2rem;margin:0;flex:none}
+#modal .mix-target > span:not(.dust-art) {display:grid}
+#modal .mix-target b {font-size:var(--text-body);line-height:var(--line-height-145)}
+#modal .mix-target small {display:flex;align-items:center;gap:var(--space-caption);margin:0;font-size:var(--type-metadata);line-height:var(--line-height-150);color:var(--color-reward)}
+#modal .mix-dialog .mix-target small .ui-icon {width:.875rem;height:.875rem;margin:0}
+#modal .mix-dialog .mix-tools .ui-icon {width:1.25rem;height:1.25rem}
+.mix-parts {display:grid;gap:var(--space-panel)}
+#modal .mix-part h3 {margin:0 0 var(--space-related);font-size:var(--type-item-title);line-height:var(--line-height-145);text-align:start}
+.mix-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-related)}
+#modal .mix-choice {
+ position:relative;display:grid;justify-items:center;align-content:center;gap:var(--space-caption);min-height:4.25rem;margin:0;padding:var(--space-related) var(--space-caption);
+ color:var(--color-text-primary);background:var(--color-surface-inset);border:1px solid transparent;border-radius:var(--radius-card);
+ font-size:var(--text-body);line-height:var(--line-height-145);
+}
+#modal .mix-choice > :is(svg,.material-icon) {width:1.75rem;height:1.75rem;margin:0}
+#modal .mix-choice > small {position:absolute;top:var(--space-caption);right:var(--space-related);margin:0;font-size:var(--type-metadata);line-height:var(--line-height-150);font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+#modal .mix-choice.is-empty > :is(svg,.material-icon) {opacity:.5}
+#modal .mix-choice[aria-pressed="true"] {background:var(--color-button-accent);border-color:var(--color-button-on-accent)}
+#modal .mix-choice[aria-pressed="true"] > small {color:var(--color-text-primary)}
+#modal .mix-choice.is-short > small {color:var(--color-reward);font-weight:var(--type-weight-bold)}
+.mix-goal {position:absolute;top:var(--space-caption);left:var(--space-related);color:var(--color-reward)}
+.mix-goal .ui-icon {display:block;width:1rem;height:1rem}
+#mixContent .mix-action {position:sticky;bottom:0;z-index:1;display:grid;gap:var(--space-action);margin-block-start:var(--space-panel);padding-block:var(--space-action);background:var(--popup-surface,var(--color-surface-panel))}
+#mixContent .mix-action::after {content:'';position:absolute;inset:100% 0 calc(-1 * (var(--space-section) + env(safe-area-inset-bottom,0px)));background:inherit}
+#mixContent .mix-action > .button {margin:0}
+#modal .mix-dialog > .modal-heading {padding-block-end:0}
+#modal .mix-dialog > .modal-body {padding-block-start:0}
+.mix-result {display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:center;gap:var(--space-action)}
+#modal .mix-result .dust-art {width:2.75rem;margin:0}
+#modal .mix-result .text-button {min-width:var(--size-reading-target);min-height:var(--size-reading-target);margin:0;padding:0;background:none;font-size:var(--text-body);line-height:var(--line-height-160)}
+.mix-unknown {display:grid;place-items:center;width:2.75rem;height:2.75rem;color:var(--color-text-secondary)}
+.mix-unknown .ui-icon {width:1.5rem;height:1.5rem}
+#mixContent #mixStatus {display:grid;gap:var(--space-caption);min-height:0;margin:0;text-align:start;color:var(--color-text-secondary);font-size:var(--text-body);line-height:var(--line-height-160)}
+#mixContent #mixStatus b {font-size:var(--type-item-title);line-height:var(--line-height-145)}
+#mixContent #mixStatus .ui-icon {width:1rem;height:1rem;margin:0;margin-inline-end:var(--space-caption);vertical-align:-.125em;color:var(--color-reward)}
+#mixRecipes .recipe > span:not(.dust-art) {display:grid;gap:var(--space-caption)}
+#modal .mix-dialog #mixRecipes .recipe b {font-size:var(--type-item-title);line-height:var(--line-height-145);font-weight:var(--type-weight-bold)}
+#modal .mix-dialog #mixRecipes .recipe small {margin:0;font-size:var(--type-metadata);line-height:var(--line-height-150)}
+@media (max-width:767px) {
+ /* 은하계가 뒤에 보이도록 화면을 덮지 않고 아래에서 올라온다. */
+ #modal[data-presentation="page"]:has(> .mix-dialog) {display:flex;align-items:flex-end}
+ #modal.hidden:has(> .mix-dialog) {display:none}
+ #modal[data-presentation="page"] > .modal-card.mix-dialog {height:auto;max-height:calc(100% - var(--space-section) - env(safe-area-inset-top,0px));border-radius:var(--radius-popup);border-end-start-radius:var(--radius-flat);border-end-end-radius:var(--radius-flat)}
+ #modal[data-presentation="page"] > .modal-card.mix-dialog > .modal-heading {padding-block-start:var(--space-action)}
+ #modal[data-presentation="page"] > .modal-card.mix-dialog > .modal-body {padding-block-start:0}
+}
+
+/* 은하계에서 바로 만나기. 작은 빛 셋이 가운데로 모이고, 고른 재료는 그 빛 위에 얹힌다. */
+.dust-room .birth-slot {
+ --slot-x:0rem;--slot-y:-4.75rem;position:absolute;z-index:5;left:calc(50% + var(--slot-x) + var(--slot-nudge-x,0px));top:calc(50% + clamp(28px,6%,42px) + var(--slot-y) + var(--slot-nudge-y,0px));translate:-50% -50%;
+ display:grid;place-items:center;min-width:var(--size-reading-target);min-height:var(--size-reading-target);margin:0;padding:0;border:0;background:none;color:var(--color-reward);cursor:pointer;
+}
+.dust-room .birth-slot.is-group {--slot-x:-4.25rem;--slot-y:-2.25rem}
+.dust-room .birth-slot.is-essence {--slot-x:4.25rem;--slot-y:-2.25rem}
+@media (max-width:23.99rem) {.dust-room .birth-slot:is(.is-group,.is-essence) {--slot-y:-1.25rem}}
+.dust-room .birth-slot > * {grid-area:1/1}
+.birth-spark {width:1.5rem;height:1.5rem;border-radius:var(--radius-circle);background:radial-gradient(circle,var(--color-text-primary) 0 10%,color-mix(in srgb,var(--color-reward) 45%,transparent) 24%,transparent 68%);opacity:.75;animation:birth-gather var(--motion-birth-gather) var(--motion-easing-gesture) infinite alternate}
+.dust-room .birth-slot.is-set .birth-spark {width:2.75rem;height:2.75rem;background:radial-gradient(circle,color-mix(in srgb,var(--color-reward) 38%,transparent),transparent 68%);opacity:1;animation:none}
+.dust-room .birth-slot > :is(svg,.material-icon) {width:1.5rem;height:1.5rem;margin:0}
+.dust-room .birth-slot > small {position:absolute;top:calc(100% - var(--space-related));font-size:var(--type-metadata);line-height:var(--line-height-150);white-space:nowrap;color:var(--color-reward)}
+.dust-room .birth-slot.is-merging {pointer-events:none;animation:birth-merge var(--motion-duration-extra-long4) var(--motion-easing-gesture) both}
+.dust-room .birth-slot.is-merging > small {display:none}
+@keyframes birth-gather {to {transform:translate(calc(var(--slot-x) * -.28),calc(var(--slot-y) * -.28))}}
+@keyframes birth-merge {70% {opacity:1} to {opacity:0;transform:translate(calc((var(--slot-x) + var(--slot-nudge-x,0px)) * -1),calc((var(--slot-y) + var(--slot-nudge-y,0px)) * -1)) scale(.5)}}
+:is(.reduce-motion,.simple-effects) .birth-spark {animation:none}
+:is(.reduce-motion,.simple-effects) .dust-room .birth-slot.is-merging {display:none}
+@media (prefers-reduced-motion:reduce) {.birth-spark {animation:none} .dust-room .birth-slot.is-merging {display:none}}
+.dust-room .birth-glow.needs-star > small,.dust-room .birth-glow.busy > small {
+ display:block!important;position:absolute;top:calc(100% - var(--space-related));left:50%;translate:-50% 0;margin:0;padding:0 var(--space-related);border:0;background:none;
+ color:var(--color-text-primary);font-size:var(--type-metadata);line-height:var(--line-height-150);white-space:nowrap;
+}
+/* 기다리는 탄생 빛은 별보다 약하게. 처음이거나 만날 별이 정해졌거나 불러낼 때는 원래 밝기로 돌아온다. */
+.dust-room .birth-glow.needs-star:not(.is-ready,.is-calling,.is-first) .glow-aura {inset:-4px -5px 10px;background:radial-gradient(circle,color-mix(in srgb,var(--color-text-primary) 42%,transparent) 0%,color-mix(in srgb,var(--color-text-primary) 18%,transparent) 36%,transparent 70%)}
+.dust-room .birth-glow.needs-star:not(.is-ready,.is-calling,.is-first) .glow-glyph {color:var(--color-text-reading);text-shadow:none}
+.dust-room .birth-slot:not(.is-set) .birth-spark {opacity:.5}
+.dust-room .birth-glow.is-ready .glow-orbit {display:none}
+.dust-room .birth-glow.is-ready .glow-glyph .dust-art {width:2.75rem;margin:0}
+.dust-room .birth-glow.is-calling .glow-aura {animation:birth-calling var(--motion-duration-extra-long4) var(--motion-easing-gesture) 3}
+@keyframes birth-calling {50% {scale:1.35;opacity:.7}}
+:is(.reduce-motion,.simple-effects) .dust-room .birth-glow.is-calling .glow-aura {animation:none}
+@media (prefers-reduced-motion:reduce) {.dust-room .birth-glow.is-calling .glow-aura {animation:none}}
+.goal-note {display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-caption);margin:0;color:var(--color-text-secondary);font-size:var(--text-body);line-height:var(--line-height-155)}
+.goal-note .ui-icon {width:1.125rem;height:1.125rem;flex:none;color:var(--color-reward)}
+/* Keep the clue and its hint together, followed by the two ways to combine. */
+#modal .star-detail .detail-collect-target {
+ display:grid;
+ gap:var(--space-action);
+ text-align:start;
+ word-break:keep-all;
+ overflow-wrap:anywhere;
+}
+#modal .star-detail .detail-collect-target > * {margin:0}
+#modal .star-detail .detail-collect-target > .journey-cue {padding:0}
+#modal .detail-collect-target .journey-cue-text {
+ font-size:var(--type-reading);
+ line-height:var(--line-height-175);
+ color:var(--color-text-reading);
+}
+#modal .detail-collect-target .journey-cue > span {font-size:var(--text-label)}
+#modal .star-detail .detail-collect-target > p:not(.journey-cue) {
+ text-align:start;
+ font-size:var(--text-body);
+ line-height:var(--line-height-160);
+ color:var(--color-text-secondary);
+}
+#modal .detail-collect-target .goal-note {gap:var(--space-related)}
+#modal .detail-collect-target [data-clear-target] {margin-inline-start:auto}
+#modal .detail-collect-target .text-button {min-height:var(--size-reading-target);font-size:var(--text-body)}
+#modal .detail-collect-target .button {min-height:var(--size-action-large)}
+#modal .detail-collect-target #detailMix {justify-self:center}
+.species-page h3,.species-shelf h3 {line-height:var(--line-height-145)}
+#main #storagePanel .species-shelf h3[data-section-title] {font-size:var(--type-item-title)}
+#main .theme-goal-actions .text-button {font-size:var(--text-label)}
+.theme-goal-actions {display:grid;gap:var(--space-caption);width:100%}
+#main .theme-recommend-label:has(.ui-icon) {color:var(--color-reward)}
+.theme-recommend-label .ui-icon {width:.875rem;height:.875rem;vertical-align:-.125em}
+#main #dustFilterResults .dust-tile.is-goal {box-shadow:inset 0 0 0 1px var(--color-reward-border)}
+#main #dustFilterResults .dust-tile.is-goal .card-num .ui-icon {color:var(--color-reward)}
+
+/* 모은 별의 네 탭: 구역 제목 줄, 제목 아래 8px, 구역 사이 24px. */
+#collectionPanel .section-head {margin-block-end:var(--space-related)}
+#main #collectionPanel .section-head [data-section-title] {margin:0;min-width:0}
+#collectionPanel .section-head .detail-link {flex:none;margin:0;margin-block:calc(-1 * var(--space-related))}
+#collectionPanel .sky-unread + .sky-archive {margin-block-start:var(--space-section)}
+#main #collectionPanel .sky-unread > .chapter-list-row,
+#main #collectionPanel .sky-archive-list > .chapter-list-row {margin-block:0}
+#main #collectionPanel .collection-designs > [data-section-title] {margin:0}
+
+/* 추억 앨범: 종류 한 줄, 장소와 필터 한 줄, 그 아래 작은 엽서. */
+#collectionPanel .postcard-controls {flex-wrap:wrap;margin-block:0 var(--space-panel)}
+#collectionPanel .postcard-place {flex:1 1 9rem}
+#collectionPanel #postcardFilters {flex:none}
+#collectionPanel #postcardFilters:empty {display:none}
+.app-shell #collectionPanel .album-choice {
+ display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0;
+ border:1px solid var(--color-border-subtle);border-radius:var(--radius-field);background:none;overflow:hidden;
+}
+/* 양끝만 둥글다: 바깥 틀이 모서리를 자르고 가운데 칸은 각지게 둔다. */
+#main #collectionPanel .album-choice button.filter-choice {
+ flex:none;min-width:var(--size-reading-target);min-height:var(--size-reading-target);margin:0;padding:0 var(--space-related);
+ border:0;border-radius:var(--radius-flat);background:none;box-shadow:none;
+ color:var(--color-text-secondary);font-size:var(--text-label);font-weight:var(--type-weight-medium);white-space:nowrap;
+}
+#main #collectionPanel .album-choice button.filter-choice[aria-pressed="true"] {
+ background:var(--color-surface-hover);color:var(--color-text-primary);font-weight:var(--type-weight-bold);
+}
+#collectionPanel .album-filters .unread-dot {margin-inline-start:var(--space-caption);background:var(--color-reward);vertical-align:middle}
+#main #collectionPanel .postcard-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-related)}
+#main #collectionPanel .postcard-grid.is-story {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:40rem) {
+ #main #collectionPanel .postcard-grid {grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr))}
+ #main #collectionPanel .postcard-grid.is-story {grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))}
+}
+/* 펼친 엽서와 같은 요소: 오른쪽 위 점선 우표, 이름 위 구분선, 보낸 별의 색 줄. */
+#main #collectionPanel .mini-postcard {
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-width:0;margin:0;
+ display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr) auto;gap:var(--space-caption);aspect-ratio:5 / 4;
+ padding:var(--space-related);text-align:start;
+ border:1px solid var(--color-border-subtle);border-radius:var(--radius-field);
+ color:var(--color-text-primary);
+}
+#main #collectionPanel .mini-postcard::after {
+ content:"";position:absolute;pointer-events:none;inset:auto 0 0;block-size:2px;opacity:.65;
+ background:linear-gradient(90deg,transparent,var(--record-color,var(--color-brand-primary)) 34%,var(--record-color,var(--color-brand-primary)) 57%,transparent);
+}
+#main #collectionPanel .mini-postcard::before {
+ content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;
+ background:linear-gradient(115deg,transparent 20%,color-mix(in srgb,var(--record-color,var(--color-brand-primary)) 13%,transparent) 60%,transparent 95%);
+}
+#main #collectionPanel .mini-postcard small {
+ align-self:start;min-width:0;color:var(--color-text-secondary);font-size:var(--type-metadata);line-height:var(--line-height-140);
+}
+#main #collectionPanel .mini-postcard .postcard-stamp {position:relative;overflow:hidden;align-self:start;box-sizing:border-box;color:var(--color-text-secondary);font-size:var(--text-heading);line-height:var(--line-height-100)}
+#main #collectionPanel .mini-postcard .postcard-stamp > * {width:84%;height:84%;margin:0}
+/* 어린 별은 몸이 작게 그려지므로 우표보다 조금 크게 두어 얼굴이 보이게 한다. */
+#main #collectionPanel .mini-postcard .postcard-stamp .dust-art {position:absolute;inset:-14%;width:auto;height:auto}
+#main #collectionPanel .mini-postcard .postcard-stamp .dust-art svg {display:block;width:100%;height:100%}
+#main #collectionPanel .mini-postcard b {
+ grid-column:1 / -1;min-width:0;min-block-size:1.4em;padding-block-start:var(--space-caption);border-block-start:1px solid var(--color-border-subtle);
+ font-size:var(--text-label);font-weight:var(--type-weight-semibold);line-height:var(--line-height-140);word-break:keep-all;overflow-wrap:anywhere;
+}
+#main #collectionPanel .is-story .mini-postcard {aspect-ratio:3 / 2;padding:var(--space-action)}
+#main #collectionPanel .is-story .postcard-stamp {width:3.5rem;height:3.5rem}
+#main #collectionPanel .is-story .mini-postcard b {font-size:var(--text-body)}
+#main #collectionPanel .mini-postcard.is-new small {color:var(--color-reward);font-weight:var(--type-weight-bold)}
+#main #collectionPanel .mini-postcard.is-new .postcard-stamp {color:var(--color-reward)}
+/* 빈 자리: 점선 테두리만 남긴다. */
+#main #collectionPanel .mini-postcard.is-missing {border-style:dashed;background:none}
+#main #collectionPanel .mini-postcard.is-missing::before,
+#main #collectionPanel .mini-postcard.is-missing::after {content:none}
+#main #collectionPanel .mini-postcard.is-missing .postcard-stamp {opacity:.4}
+#main #collectionPanel .mini-postcard.is-missing b {color:var(--color-text-secondary);font-weight:var(--type-weight-regular)}
+/* 좁은 화면과 긴 영어 이름은 두 칸으로 넓힌다. */
+@media (max-width:26rem) {
+ #main:lang(en) #collectionPanel .postcard-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main:lang(en) #collectionPanel .mini-postcard {aspect-ratio:3 / 2}
+}
+@media (max-width:22rem) {
+ #main #collectionPanel .postcard-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main #collectionPanel .mini-postcard {aspect-ratio:3 / 2}
+ #main #collectionPanel .is-story .mini-postcard,
+ #main:lang(en) #collectionPanel .is-story .mini-postcard {aspect-ratio:5 / 4;padding:var(--space-related)}
+ #main #collectionPanel .is-story .postcard-stamp {width:2.75rem;height:2.75rem}
+ #main #collectionPanel .album-choice button.filter-choice {padding-inline:var(--space-caption)}
+ #main:lang(en) #collectionPanel .album-choice button.filter-choice {padding-inline:var(--space-related)}
+ #collectionPanel .postcard-place {flex-basis:8rem}
+}
+#collectionPanel .postcard-start {margin-block-end:var(--space-section)}
+#collectionPanel .postcard-start .button {margin-block-start:var(--space-action)}
+
+/* Memories: postcards and expandable story categories. */
+#main #collectionPanel .album-filters.postcard-type-switch button {flex:1 1 0}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line {
+ display:flex;align-items:center;gap:var(--space-related);width:100%;box-sizing:border-box;
+ min-height:var(--size-reading-target);padding:var(--space-panel);margin:0;
+ color:var(--color-text-primary);background:none;border:0;border-radius:var(--radius-button);
+ text-align:start;cursor:pointer;font-size:var(--text-body);line-height:var(--line-height-150);
+}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line b,
+#main .album-expeditions>b {font-size:var(--text-body-large);font-weight:var(--type-weight-bold)}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line small {margin-inline-start:auto;color:var(--color-text-secondary);white-space:nowrap;font-size:var(--text-body);font-variant-numeric:tabular-nums}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line .ui-icon {flex:none;color:var(--color-action-primary)}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line [data-icon=next] {color:var(--color-text-secondary)}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line [data-icon=gift] {color:var(--color-reward)}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line .unread-dot {background:var(--color-reward);flex:none}
+#storyPostcards {margin-block-end:var(--space-panel)}
+#storyPostcards summary::-webkit-details-marker {display:none}
+#storyPostcards summary [data-icon=next] {margin-inline-start:auto}
+#storyPostcards[open] summary [data-icon=next] {transform:rotate(90deg)}
+#main #postcardKindPanel #storyPostcards summary {background-color:var(--color-surface-raised)}
+#main #postcardKindPanel #storyPostcards summary:is(:hover,:focus-visible) {background-color:var(--color-surface-hover)}
+#main .album-expeditions>b {display:block;margin-block-end:var(--space-related)}
+#main .album-letters {display:grid;gap:var(--space-section);margin-block:var(--space-panel) var(--space-section)}
+#main .album-letters .route-postcards {margin:0}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-galaxy-heading {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:var(--space-related);
+ margin-block-end:var(--space-action);
+ font-size:var(--text-body);
+ font-variant-numeric:tabular-nums;
+}
+:is(#main #galaxyAlbumRange,#modal #galaxyMapRange) {
+ min-height:var(--size-reading-target);
+ max-width:100%;
+ border:1px solid var(--color-border-subtle);
+ border-radius:var(--radius-field);
+ background:var(--color-surface-raised);
+ color:var(--color-text-primary);
+ font:inherit;
+ padding-inline:var(--space-related);
+}
+/* Match Nari's 44px symbol and 16px padding. Only the feedback is inset. */
+#main #postcardKindPanel .album-categories {padding:0}
+#main #postcardKindPanel .album-categories > .album-section {
+ padding:0;border:0;min-width:0;
+}
+#main #postcardKindPanel .album-section + .album-section::before {
+ content:"";display:block;margin-inline:var(--space-panel);
+ border-block-start:1px solid var(--color-card-edge);
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line {
+ position:relative;isolation:isolate;background:transparent;gap:var(--space-action);
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line::before {
+ content:"";position:absolute;z-index:-1;inset:var(--space-related);border-radius:var(--radius-button);pointer-events:none;
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line:is(:focus-visible,:active)::before {background:var(--color-surface-hover)}
+@media(hover:hover){
+ :is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line:hover::before {background:var(--color-surface-hover)}
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .guide-symbol {
+ display:grid;place-items:center;flex:none;
+ width:var(--size-reading-target);height:var(--size-reading-target);
+ border-radius:var(--radius-button);background:var(--color-guide-symbol-surface);
+}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .guide-symbol .ui-icon {
+ width:var(--space-section);height:var(--space-section);color:var(--color-primary-fixed);
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line b {
+ font-size:var(--type-item-title);font-weight:var(--type-weight-bold);overflow-wrap:anywhere;
+}
+:is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line [data-icon=next] {
+ width:var(--text-title);height:var(--text-title);
+}
+@media(max-width:22rem){
+ :is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line {gap:var(--space-related)}
+ :is(#main #postcardKindPanel .album-section,#modal #roomList .galaxy-archive) .album-line small {font-size:var(--text-label)}
+}
+:is(#main #postcardKindPanel,#modal #roomList .galaxy-archive) .album-line[aria-expanded=true] [data-icon=next] {transform:rotate(90deg)}
+:is(#main #albumRecords,#modal #roomList .map-records) {padding:0 var(--space-related) var(--space-related)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-galaxy-heading {padding-inline:var(--space-related);margin-block-end:var(--space-related);gap:var(--space-panel)}
+:is(#main #albumRecords,#modal #roomList .map-records) progress {flex:1 1 var(--size-reading-target);min-width:0;width:0;appearance:none;height:var(--space-caption);border:0;border-radius:var(--radius-pill);overflow:hidden;background:var(--color-border-subtle)}
+:is(#main #albumRecords,#modal #roomList .map-records) progress::-webkit-progress-bar {background:var(--color-border-subtle)}
+:is(#main #albumRecords,#modal #roomList .map-records) progress::-webkit-progress-value {background:var(--color-action-primary);border-radius:var(--radius-pill)}
+:is(#main #albumRecords,#modal #roomList .map-records) progress::-moz-progress-bar {background:var(--color-action-primary);border-radius:var(--radius-pill)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode small .material-icon {width:var(--space-section);height:var(--space-section)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode {
+ display:flex;align-items:center;gap:var(--space-related);width:100%;min-height:var(--size-reading-target);
+ background:none;border:0;border-radius:var(--radius-button);padding:var(--space-action) var(--space-related);
+ font-size:var(--text-body);line-height:var(--line-height-150);font-weight:var(--type-weight-medium);
+ color:var(--color-text-primary);text-align:start;cursor:pointer;
+}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode:is(:hover,:focus-visible) {background:var(--color-surface-hover)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode .unread-dot {flex:none;background:var(--color-reward)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode small {
+ display:inline-flex;align-items:center;gap:var(--space-caption);margin-inline-start:auto;
+ color:var(--color-text-secondary);font-size:var(--text-label);white-space:nowrap;
+}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode[data-story-reward-ready] small {color:var(--color-reward)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode [data-icon=next] {flex:none;color:var(--color-text-secondary)}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode :not(small)+[data-icon=next] {margin-inline-start:auto}
+#main #albumRecords .album-entries {display:grid;gap:var(--space-related)}
+#main #albumRecords .album-entries > .chapter-list-row {
+ width:100%;min-width:0;margin:0;padding:var(--space-action) var(--space-related);
+ border:0;border-radius:var(--radius-button);background:transparent;box-shadow:none;
+}
+:is(#main #albumRecords,#modal #roomList .map-records) .album-episode + .album-episode {margin-block-start:var(--space-related)}
+#main #collectionPanel .sky-missing ul {padding-block:var(--space-related)}
+#main #collectionPanel .sky-missing li {
+ padding-block:0;border-color:var(--color-card-edge);
+}
+#main #collectionPanel .sky-missing [data-missing-sky] {
+ width:100%;border-radius:var(--radius-button);padding:var(--space-related);text-align:start;
+}
+#main #collectionPanel .sky-missing [data-missing-sky]:is(:hover,:focus-visible) {
+ background:var(--color-surface-hover);
+}
+#main #collectionPanel .sky-missing-more {padding-block-end:0}
+#main #collectionPanel .sky-missing-more > summary {
+ padding-inline:var(--space-related);margin-inline:calc(-1 * var(--space-related));border-radius:var(--radius-button);
+}
+#main #collectionPanel .sky-missing-more > summary:is(:hover,:focus-visible),
+#main #albumRecords .album-entries > .chapter-list-row:is(:hover,:focus-visible) {background:var(--color-surface-hover)}
+#main #collectionPanel > .sky-missing-section:first-child {margin-block-start:0}
+#main #albumRecords :is([data-album-entry],.album-episode) {scroll-margin-block-end:calc(var(--size-reading-target) + var(--space-section))}
+
+/* 진행 숫자는 카드 배경 위에 바로 놓고, 탐험 조건은 재료 칸과 떨어뜨린다. */
+#main #collectionPanel .theme-progress { background:transparent; }
+#collectionPanel .theme-card p { word-break:keep-all; }
+#collectionPanel .theme-prize > .full { margin-block-start:0; }
+#collectionPanel .design-list .theme-card-title + p { margin-block-start:var(--space-related); }
+#collectionPanel .design-condition { margin-block-start:var(--space-action); }

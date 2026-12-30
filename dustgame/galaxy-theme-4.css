@@ -1,0 +1,391 @@
+
+
+#storagePanel .inventory-shelf-card details + details { margin-top: 0; }
+#storagePanel .inventory-shelf-card details[open] { padding-bottom: var(--space-action); }
+#storagePanel .inventory-shelf-card details .button { margin-top: var(--space-related); }
+#storagePanel .inventory-shelf-card:has(> .card-footer-action) { padding-bottom: 0; }
+#storagePanel .inventory-shelf-card > .text-button.card-footer-action {
+  max-width: none;
+  max-inline-size: none;
+  align-self: stretch;
+  width: auto;
+  margin-inline: calc(-1 * var(--space-panel));
+}
+
+
+:is(#main,#modal) .growth-timeline {
+  border-inline-start: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-action);
+}
+.growth-timeline .growth-step {
+  position: relative;
+  padding-inline-start: 24px;
+  --step-color: var(--color-text-secondary);
+}
+.growth-timeline .growth-step.is-open { --step-color: var(--color-action-primary); }
+.growth-timeline .growth-step::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--step-color);
+  border-radius: var(--radius-circle);
+  z-index: 1;
+  background: var(--color-surface-panel);
+  pointer-events: none;
+}
+.growth-timeline .is-open::before { background: var(--step-color); }
+.growth-timeline .growth-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 50%;
+  height: auto;
+  bottom: calc(-1 * var(--space-action));
+  width: 2px;
+  background: var(--color-border-subtle);
+  pointer-events: none;
+}
+.growth-timeline .is-open:has(+ .is-open)::after { background: var(--color-action-primary); }
+.growth-timeline + .shared-record-row { margin-top: var(--space-action); }
+
+.growth-timeline > .growth-step { min-width: 0; }
+.growth-timeline > .growth-step:not(:first-child) { --incoming-line: var(--color-border-subtle); }
+.growth-timeline > .is-open + .is-open { --incoming-line: var(--color-action-primary); }
+.growth-timeline > .growth-step {
+  background-image: linear-gradient(var(--incoming-line, transparent), var(--incoming-line, transparent));
+  background-size: 2px 50%;
+  background-position: 7px top;
+  background-repeat: no-repeat;
+}
+.growth-timeline > .growth-step > button { width: 100%; }
+
+:is(#main,#modal) .growth-step .chapter-list-row { margin: 0; }
+#modal .rooms-dialog .room-decades details:has(> .chapter-list-row) { padding-inline: 0; }
+#modal .room-decades details > .chapter-list-row {
+  min-height: 64px;
+  padding: var(--space-action) var(--space-panel);
+}
+#modal .room-decades details > .chapter-list-row > span { display: grid; text-align: start; }
+#modal .room-decades details > .chapter-list-row::after { display: none; }
+#modal .room-decades details > .chapter-list-row ~ * { margin-inline: var(--space-panel); max-width: calc(100% - 2 * var(--space-panel)); }
+#modal .room-decades details > summary.chapter-list-row > span {
+  margin: 0;
+  background: transparent;
+  padding: 0;
+}
+
+:is(#main,#modal) .growth-step .shared-record-row.chapter-list-row,
+:is(#main,#modal) .shared-record-row.chapter-list-row {
+  padding: var(--space-action) var(--space-panel);
+}
+:is(#main,#modal) .chapter-list-row {
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-surface-raised);
+  overflow-wrap: anywhere;
+}
+.chapter-list-row + .chapter-list-row { margin-top: var(--space-action); }
+.chapter-list-row > span { gap: var(--space-caption); }
+:is(#main,#modal) .chapter-list-row.is-unread { background: var(--color-reward-surface); }
+:is(#main,#modal) .chapter-list-row.is-locked { background: var(--color-surface-disabled); }
+
+/* Action size is independent of the existing primary, secondary and reward colors. */
+:is(#main,#modal,#skyMerge) .button.action-large {
+  min-block-size: var(--size-action-large);
+  padding-block: var(--space-related);
+  font-size: var(--text-body);
+  border-radius: var(--radius-button);
+}
+:is(#main,#modal) .button.action-compact {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--size-reading-target);
+  min-inline-size: var(--size-reading-target);
+  padding: var(--space-related) var(--space-action);
+  font-size: var(--text-meta);
+  line-height: var(--line-height-140);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: var(--radius-button);
+}
+:is(#main,#modal) .button.action-compact.action-icon {
+  inline-size: var(--size-reading-target);
+  block-size: var(--size-reading-target);
+  padding: 0;
+}
+:is(#main,#modal) .button.action-large.full {inline-size:100%}
+#modal #goalPanel .nari-row > .action-compact,
+#modal #furnitureMissions .furniture-quest-card > .action-compact {justify-self:start}
+@container (min-width: 350px) {
+  #modal #goalPanel .nari-row > .action-compact {justify-self:end}
+}
+:is(#main,#modal) .card-footer-action {min-block-size:var(--size-reading-target)}
+/* A price/action pair stays together without forcing a wide primary button. */
+:is(#main,#modal) .furniture-upgrade-row > .action-compact {justify-self:start}
+
+/* Card grouping + spacing: repeated rows, not nested independent cards. */
+#modal :is(#goalPanel, #furnitureMissions) .task-row-group {
+  display: grid; min-width: 0; gap: var(--space-panel);
+}
+#modal #furnitureMissions { gap: var(--space-panel); }
+#modal #furnitureMissions .task-row-group {
+  padding: var(--space-panel);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+}
+#modal #furnitureMissions .task-row-group > .furniture-quest-card {
+  padding: 0; margin: 0; background: transparent; border: 0; box-shadow: none;
+}
+#modal #furnitureMissions .task-row-group > .furniture-quest-card.needs-review {
+  padding: var(--space-related); border-radius: var(--radius-field);
+  background: var(--color-reward-surface);
+}
+#modal #furnitureMissions .furniture-quest-card p { margin-block-start: var(--space-caption); }
+#modal #goalPanel .task-row-group > .nari-row { margin: 0; }
+#modal #goalPanel .task-row-group > .nari-row p { margin-block-start: var(--space-caption); }
+#main #storagePanel .storage-row-group {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-panel);
+  padding: var(--space-panel); border-radius: var(--radius-card);
+  background: var(--color-surface-raised); container-type: inline-size;
+}
+#main #storagePanel .storage-row-group > .storage-card {
+  padding: 0; margin: 0; min-width: 0; background: transparent; border: 0;
+  grid-template-columns: 48px minmax(0,1fr);
+  align-items: center; gap: var(--space-related) var(--space-action);
+}
+#main #storagePanel .storage-row-group > .storage-card > :first-child {
+  width: 48px; height: 48px; max-width: 100%; margin: 0;
+}
+#main #storagePanel .storage-row-group .storage-card h2 { margin: 0 0 var(--space-caption); }
+#main #storagePanel .storage-row-group .storage-card p { margin: 0 0 var(--space-caption); }
+#main #storagePanel .storage-row-group .storage-actions { gap: var(--space-caption); }
+@container (min-width: 390px) {
+  #main #storagePanel .storage-row-group > .storage-card {
+    grid-template-columns: 48px minmax(0,1fr) auto;
+  }
+  #main #storagePanel .storage-row-group .storage-actions { grid-column: 3; }
+}
+#main #shopPanel .shop-materials > div { gap: var(--space-panel); }
+#main #shopPanel .shop-materials .material-card { row-gap: var(--space-caption); }
+#main #shopPanel .shop-materials:has(+ .shop-materials) { margin-block-end: 0; }
+#main #shopPanel .shop-materials + .shop-materials { margin-block-start: var(--space-related); }
+#main :is(.shop-balance,.upgrade-card):has(+ :is(.upgrade-card,.fairy-shop-card)) {
+  margin-block-end: var(--space-related);
+}
+
+/* Shared grouped records: one rounded surface, straight interior dividers. */
+:is(#main,#modal) .record-list-divided {
+  min-width: 0; background: var(--color-surface-raised);
+  border-radius: var(--radius-card); padding-inline: var(--space-panel);
+}
+:is(#main,#modal) .record-list-divided > * + * { border-block-start: 1px solid var(--color-border-subtle); }
+:is(#main,#modal) .record-list-divided > details {
+  margin: 0; padding: 0; background: transparent; border-radius: var(--radius-flat);
+}
+:is(#main,#modal) .record-list-divided > .chapter-list-row,
+:is(#main,#modal) .record-list-divided > details > .chapter-list-row {
+  margin: 0; padding: var(--space-action) 0; min-width: 0; min-height: 64px;
+  border-radius: var(--radius-flat); background: transparent; box-shadow: none;
+}
+:is(#main,#modal) .record-list-divided > .chapter-list-row + .chapter-list-row {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+:is(#main,#modal) .record-list-divided .chapter-list-row.is-locked { color: var(--color-text-secondary); }
+:is(#main,#modal) .record-list-divided .chapter-list-row.is-unread small { color: var(--color-reward); }
+:is(#main,#modal) .record-list-divided summary { list-style: none; cursor: pointer; }
+:is(#main,#modal) .record-list-divided summary::-webkit-details-marker { display: none; }
+:is(#main,#modal) .record-list-divided details[open] > summary > .ui-icon { transform: rotate(90deg); }
+#main .collection-designs .design-expedition > button.chapter-list-row {
+  min-block-size: 64px;
+  padding-block: var(--space-action);
+  background: transparent;
+}
+#main .sky-notebook .sky-notes-group,
+#main .sky-archive .sky-archive-list {
+  display: grid;
+  gap: var(--space-related);
+}
+#main .sky-notebook .sky-notes-group > details + details,
+#main .sky-archive .sky-archive-list > .chapter-list-row + .chapter-list-row {
+  border-block-start: 0;
+}
+#main .collection-designs .design-expedition .chapter-list-row:focus-visible,
+#main .sky-notebook .sky-notes-group summary.chapter-list-row:focus-visible,
+#main .sky-archive .sky-archive-list .chapter-list-row:focus-visible,
+#modal .trip-book-content > [data-desk-history]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.record-list-content { padding-block-end: var(--space-panel); overflow-wrap: anywhere; }
+.sky-notebook .record-list-group + .record-list-group { margin-block-start: var(--space-panel); }
+.sky-notebook > .detail-link { min-height: 44px; margin-block-start: var(--space-related); }
+.growth-timeline + .record-list-group { margin-block-start: var(--space-action); }
+
+/* Common disclosure: native keyboard/touch behavior, one right chevron. */
+:is(#main,#modal) details.ui-disclosure > summary.ui-disclosure-summary {
+ display: flex; align-items: center; justify-content: space-between;
+ gap: var(--space-action); min-height: var(--size-reading-target);
+ padding-block: var(--space-related); box-sizing: border-box; cursor: pointer;
+ list-style: none; color: var(--color-text-primary);
+}
+:is(#main,#modal) .ui-disclosure-summary::-webkit-details-marker { display: none; }
+.ui-disclosure-summary > span { min-width: 0; overflow-wrap: anywhere; }
+.ui-disclosure-summary > span > b { font-weight: var(--type-weight-semibold); }
+.ui-disclosure-summary > span > small { display: block; color: var(--color-text-secondary); }
+.ui-disclosure-summary > .ui-icon { flex: 0 0 auto; width: 20px; height: 20px; }
+details.ui-disclosure[open] > .ui-disclosure-summary > .ui-icon { transform: rotate(90deg); }
+.ui-disclosure > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+#storagePanel .inventory-shelf-card :is(.shelf-growth,.shelf-ornament) {
+ display: grid; gap: var(--space-related); padding-block: var(--space-action);
+ border-block-start: 1px solid var(--color-border-subtle);
+}
+#storagePanel .inventory-shelf-card :is(.shelf-growth,.shelf-ornament) h3 { margin: 0; font-size: var(--type-item-title); }
+#storagePanel .inventory-shelf-card :is(.shelf-growth,.shelf-ornament) .button { margin: 0; justify-self: start; max-width: 100%; white-space: normal; }
+#modal .trip-destination-summary { display: grid; gap: var(--space-caption); min-width: 0; }
+#modal .trip-destination-summary p { margin: 0; }
+#modal .trip-destination-summary small { color: var(--color-text-secondary); }
+#modal .lumi-options .button { white-space: normal; }
+.sky-missing-section { margin-block-start: var(--space-section); }
+.sky-missing-more { padding-block-end: var(--space-related); }
+
+/* Nari: next action first, compact aligned mission rows. */
+#modal .quest-guide-dialog .shelter-memory-card {
+  display: grid; gap: var(--space-action); margin-block-start: var(--space-panel);
+  box-sizing: border-box;
+}
+#modal .shelter-memory-card .memory-overview {
+  grid-template-columns: 24px minmax(0, 1fr) auto 16px;
+  gap: var(--space-related); min-height: var(--size-reading-target);
+}
+#modal .memory-overview > .ui-icon:last-child { width: 16px; height: 16px; color: var(--color-text-secondary); }
+#modal .shelter-memory-card .memory-action {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-action); min-height: var(--size-reading-target);
+  padding: var(--space-action); box-sizing: border-box;
+  border-radius: var(--radius-field); background: var(--color-surface-panel);
+  color: var(--color-text-primary);
+}
+#modal .memory-action-copy { display: grid; gap: var(--space-caption); min-width: 0; }
+#modal .memory-action-copy small { color: var(--color-text-secondary); font-size: var(--type-metadata); }
+#modal .memory-action-copy b { overflow-wrap: anywhere; }
+#modal .memory-action > .ui-icon { flex: none; width: 20px; height: 20px; color: var(--color-link); }
+#modal .shelter-memory-card .memory-conditions {
+  gap: 0; border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal .shelter-memory-card .memory-condition {
+  padding-block: var(--space-related); min-width: 0;
+  font-size: var(--text-label); color: var(--color-text-primary); line-height: var(--line-height-150);
+}
+#modal .memory-condition > small { white-space: nowrap; color: var(--color-text-secondary); font-size: var(--type-metadata); }
+#modal .memory-condition.is-complete { color: var(--color-text-secondary); }
+#modal #furnitureMissions .task-row-group { gap: 0; }
+#modal #furnitureMissions .task-row-group > .furniture-quest-card {
+  grid-template-columns: var(--size-furniture-art) minmax(0, 1fr);
+  column-gap: var(--space-action); row-gap: var(--space-related);
+  padding-block: var(--space-action); border-radius: var(--radius-flat);
+}
+#modal #furnitureMissions .task-row-group > .furniture-quest-card:first-child { padding-block-start: 0; }
+#modal #furnitureMissions .task-row-group > .furniture-quest-card:last-child { padding-block-end: 0; }
+#modal #furnitureMissions .task-row-group > .furniture-quest-card + .furniture-quest-card { border-block-start: 1px solid var(--color-border-subtle); }
+#modal #furnitureMissions .furniture-quest-card > svg { width: var(--size-furniture-art); height: var(--size-furniture-art); align-self: start; }
+#modal #furnitureMissions .furniture-quest-card > div { min-width: 0; }
+#modal #furnitureMissions .furniture-quest-card p { margin: var(--space-caption) 0 0; }
+#modal #furnitureMissions .task-row-group > .furniture-quest-card.needs-review {
+  padding: var(--space-related); border-radius: var(--radius-field);
+}
+
+/* Full-bleed, low contrast dividers for the shared notification group. */
+#modal .nari-tabs[role="tablist"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#modal .nari-furniture-link .shared-record-row { padding: 0; width:100%; text-align:start; }
+#modal .furniture-mission-dialog #furnitureMissions { margin-block-start: var(--space-action); }
+#modal :is(.life-dialog,.survey-journal) .journal-date-group + .journal-date-group { margin-block-start:var(--space-section); }
+#modal :is(.life-dialog,.survey-journal) .journal-date { font-size:var(--type-metadata); color:var(--color-text-secondary); margin:0 0 var(--space-related); }
+#modal :is(.life-dialog .journal-section,.survey-journal) .notification-group {
+  display:grid; gap:0; margin-inline:calc(-1 * var(--space-panel));
+}
+#modal :is(.life-dialog .journal-section,.survey-journal) .notification-row {
+  display:grid; grid-template-columns:var(--size-furniture-art) minmax(0,1fr);
+  gap:var(--space-action); padding:var(--space-action) var(--space-panel);
+  min-width:0; border:0; background:transparent;
+}
+#modal :is(.life-dialog,.survey-journal) .notification-group > .notification-row + .notification-row {
+  border-block-start:1px solid color-mix(in srgb,var(--color-border-subtle) 45%,transparent);
+}
+#modal :is(.life-dialog,.survey-journal) .notification-art {
+  display:flex; flex-wrap:wrap; justify-content:center; align-content:start;
+  width:var(--size-furniture-art); color:var(--color-text-secondary);
+}
+#modal :is(.life-dialog,.survey-journal) .notification-art svg { width:100%; max-width:var(--size-furniture-art); height:var(--size-furniture-art); }
+#modal :is(.life-dialog,.survey-journal) .notification-art svg:not(:only-child) { width:50%; height:18px; }
+#modal :is(.life-dialog,.survey-journal) .notification-copy { display:grid; gap:var(--space-caption); min-width:0; }
+#modal :is(.life-dialog,.survey-journal) .notification-heading { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:var(--space-caption); }
+#modal :is(.life-dialog,.survey-journal) .notification-heading h4 { margin:0; font-size:var(--type-item-title); overflow-wrap:anywhere; }
+#modal :is(.life-dialog,.survey-journal) .notification-heading small { white-space:nowrap; }
+#modal :is(.life-dialog,.survey-journal) .notification-copy small { color:var(--color-text-secondary); }
+#modal :is(.life-dialog,.survey-journal) .notification-body { display:grid; gap:var(--space-caption); }
+#modal :is(.life-dialog,.survey-journal) .notification-row .journal-line {
+ display:block; margin:0; font-size:var(--text-body); line-height:var(--line-height-150); word-break:keep-all; overflow-wrap:anywhere;
+}
+#modal :is(.life-dialog,.survey-journal) .notification-row .journal-sparkles { display:flex; align-items:center; gap:var(--space-caption); color:var(--color-reward); }
+#modal :is(.life-dialog,.survey-journal) .notification-row .journal-sparkles svg { margin:0; }
+#modal :is(.life-dialog,.survey-journal) .notification-row > .notification-art {
+  height:auto; min-height:var(--size-furniture-art); background:transparent; border-radius:var(--radius-flat);
+}
+#modal .notification-art > .dust-art { display:block; width:100%; height:auto; }
+#modal .notification-art > .dust-art:not(:only-child) { width:50%; }
+#modal .notification-art > .dust-art svg { width:100%; height:auto; }
+#modal .furniture-mission-dialog #furnitureMissions .task-row-group { padding-inline:0; }
+#modal .furniture-mission-dialog #furnitureMissions .task-row-group > .furniture-quest-card {
+ padding-inline:var(--space-panel);
+}
+#modal .furniture-mission-dialog #furnitureMissions .task-row-group > .furniture-quest-card + .furniture-quest-card {
+ border-block-start:1px solid color-mix(in srgb,var(--color-border-subtle) 45%,transparent);
+}
+
+/* Shared undiscovered portrait: no GPU-dependent recoloring, glow, or motion. */
+.dust-art.silhouette, .dust-art.silhouette svg { filter: none; animation: none; }
+.dust-art.silhouette { opacity: 1; }
+.dust-card.undiscovered .dust-art.silhouette, .collection-clue .dust-art.silhouette { opacity: 1; filter: none; }
+
+#modal .first-day-welcome .first-day-next-step { margin-top: var(--space-related); color: var(--color-text-secondary); font-size: var(--text-body); }
+
+/* Welcome guide: no nested panels, shared reading typography and pager. */
+#modal .first-day-guide .first-day-lead { margin: 0; color: var(--color-text-secondary); font-size: var(--text-body); line-height: var(--line-height-160); }
+#modal .first-day-list li > span { min-height: var(--size-reading-target); }
+#modal .first-day-list li > div { min-width: 0; }
+#modal .first-day-pager { margin-top: var(--space-panel); }
+#modal .first-day-list .ui-icon { width: 24px; height: 24px; }
+
+/* Single furniture quest: shared shelter checklist, no scroll-to-target. */
+#modal .furniture-quest-detail { margin-block-start:0; }
+#modal .furniture-quest-heading {
+ display:grid; grid-template-columns:var(--size-furniture-art) minmax(0,1fr) auto;
+ align-items:center; gap:var(--space-action); min-width:0;
+}
+#modal .furniture-quest-heading > svg { width:var(--size-furniture-art); height:var(--size-furniture-art); }
+#modal .furniture-quest-heading h3 { margin:0; overflow-wrap:anywhere; }
+#modal .furniture-quest-heading small { color:var(--color-text-secondary); font-size:var(--type-metadata); }
+#modal .furniture-quest-detail .memory-condition > span { min-width:0; overflow-wrap:anywhere; }
+#modal .furniture-quest-detail .button { margin:0; }
+
+#modal .lumi-reward-count:not([hidden]) { display:inline-block; min-width:18px; padding:2px 5px; border-radius:var(--radius-pill); background:var(--color-action-primary); color:var(--color-action-on-primary); font-size:var(--text-caption); }
+#modal .lumi-section-title { margin:0; font-size:var(--text-title-small); text-align:left; }
+
+/* QA-038: furniture card copy wraps between words instead of truncating the name or splitting a word. */
+#main #furnitureActions .compact-name h2 {max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:keep-all}
+#main #furnitureActions .furniture-upgrade-row > .button {overflow-wrap:normal;word-break:keep-all}
+@media (max-width: 359px) {
+  #main #furnitureActions .furniture-upgrade-row {grid-template-columns:minmax(0,1fr)}
+}
+/* QA-040: icon-only actions in the star and furniture cards keep the 44×44px target. */
+#main #dustPopup .compact-actions button {min-width:var(--size-reading-target)}

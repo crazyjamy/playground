@@ -1,0 +1,1526 @@
+/* 2) 방 레벨 성장 표현 */
+.room-growth{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
+.rg-floor{position:absolute;left:0;right:0;bottom:0;height:calc(18% + var(--step)*1.2%);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--tier-accent) calc(14% + var(--step)*3%),transparent))}
+.rg-light{position:absolute;left:-10%;top:-10%;width:60%;height:70%;background:radial-gradient(ellipse at 20% 15%,color-mix(in srgb,#fff6c2 calc(var(--step)*6%),transparent),transparent 70%)}
+.rg-prop{position:absolute;font-style:normal;font-size:calc(var(--text-label) + var(--i)*1px);color:var(--tier-accent);opacity:.75;animation:rg-twinkle var(--motion-rg-twinkle) var(--motion-easing-gesture) calc(var(--i)*var(--motion-window-twinkle-offset)) infinite}
+.rg-window{position:absolute;left:6%;top:5%;width:22%;aspect-ratio:1/1.1;border:3px solid color-mix(in srgb,var(--tier-accent) 75%,#7a7a60);border-radius:var(--radius-window);background:linear-gradient(180deg,#fff9d8aa,#cfe6f2aa);display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;overflow:hidden;box-shadow:0 0 28px #fff6bd88}
+.rg-window b{background:#ffffff66;border-radius:var(--radius-window-bar);display:none}
+.rg-window b:nth-child(-n+4){display:block}
+.rg-window[style*="--panes:1"] b:nth-child(n+2){display:none}
+.rg-window[style*="--panes:2"] b:nth-child(n+3){display:none}
+.rg-window[style*="--panes:3"] b:nth-child(n+4){display:none}
+.rg-attic{position:absolute;left:30%;right:30%;top:0;height:7%;border-radius:var(--radius-attic);background:linear-gradient(180deg,color-mix(in srgb,var(--tier-accent) 70%,#fff),transparent)}
+.rg-garden{position:absolute;left:4%;bottom:4%;color:#97b87c;font-size:var(--text-body-large);letter-spacing:6px;opacity:.7}
+.dust-room[data-tier="4"],.dust-room[data-tier="5"],.dust-room[data-tier="6"],.dust-room[data-tier="7"],.dust-room[data-tier="8"],.dust-room[data-tier="9"],.dust-room[data-tier="10"]{background-image:radial-gradient(color-mix(in srgb,var(--tier-accent) 55%,transparent) 1px,transparent 1px);background-size:26px 26px}
+.dust-room[data-tier="10"]{box-shadow:inset 0 0 60px #f4e2a055}
+@keyframes rg-twinkle{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.9;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.rg-prop{animation:none}}
+html:is(.reduce-motion,.simple-effects) .rg-prop{animation:none}
+
+/* 3) 하단 바를 화면 맨 아래쪽으로 내려요 (모바일). */
+@media(max-width:700px){
+ html {
+   --mobile-nav-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+   --mobile-nav-clearance: calc(56px + var(--mobile-nav-bottom) + 16px);
+   scroll-padding-bottom: var(--mobile-nav-clearance);
+ }
+ .app-shell { padding-bottom: var(--mobile-nav-clearance); }
+ .app-shell > .navigation { bottom: var(--mobile-nav-bottom); }
+}
+
+/* Keep the heading and close button outside the scrolling dialog content. */
+#modal {
+  grid-template-rows: minmax(0, 1fr);
+  padding: max(12px, env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-right, 0px))
+    max(12px, env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+}
+#modal .modal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scroll-padding-block-start: 100px;
+  scroll-padding-block-end: 20px;
+}
+#modal .modal-card:focus-visible { outline: 2px solid var(--color-focus); }
+body.modal-open .app-shell > .navigation {
+  visibility: hidden;
+  pointer-events: none;
+}
+.modal-heading {
+  position: relative;
+  flex: 0 0 auto;
+  inset-block-start: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: var(--space-related);
+  align-items: center;
+  padding: var(--space-action) var(--space-dialog);
+  text-align: start;
+}
+.modal-heading h2 {
+  margin: var(--space-caption) 0 0;
+  font-size: clamp(var(--text-title-small), 4vw, var(--text-title-large));
+  line-height: var(--line-height-130);
+  overflow-wrap: anywhere;
+}
+.modal-heading .close {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  line-height: var(--line-height-100);
+}
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: var(--space-panel) var(--space-dialog) var(--space-section);
+}
+.modal-body > .dust-art { margin-top: 0; }
+@media (min-width: 701px) {
+  #modal .modal-card {
+    max-width: var(--dialog-desktop-width);
+  }
+}
+
+.room-open,
+.room-open body {
+  overflow: hidden;
+}
+.room-open .app-shell {
+  --room-nav-height: 56px;
+  --room-nav-bottom: var(--mobile-nav-bottom, calc(8px + env(safe-area-inset-bottom, 0px)));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100svh;
+  height: 100dvh;
+  max-width: none;
+  padding: env(safe-area-inset-top, 0px) 0 0;
+}
+.room-open .app-shell > .topbar {
+  width: calc(min(100%, 1280px) - var(--shell-gutter) * 2);
+  justify-self: center;
+}
+.room-open .app-shell > .navigation {
+  grid-area: 2 / 1;
+  align-self: end;
+  position: relative;
+  inset: auto;
+  margin: 0 auto var(--room-nav-bottom);
+  height: var(--room-nav-height);
+  width: min(570px, calc(100% - 24px));
+}
+.room-open .app-shell > footer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.room-open #main {
+  grid-area: 2 / 1;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+.room-open #main > .dust-room {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  border-inline: 0;
+  border-radius: var(--radius-flat);
+}
+.room-playfield {
+  --room-guide-art-size: 71px;
+  --quest-guide-height: calc(var(--room-guide-art-size) + 18px);
+  --quest-guide-inset: 18px;
+  position: absolute;
+  inset: 0 0 calc(var(--room-nav-height) + var(--room-nav-bottom) + 3px);
+}
+.pull-refresh-feedback {
+  position: absolute;
+  z-index: 70;
+  top: 70px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-inset);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.quest-guide {
+  position: absolute;
+  z-index: 25;
+  inset-inline-end: var(--quest-guide-inset);
+  inset-block-end: var(--quest-guide-inset);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: calc(var(--room-guide-art-size) + 4px);
+  height: var(--quest-guide-height);
+  padding: 2px;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 0;
+  font-size: var(--text-meta);
+  line-height: 1.25;
+}
+.dust-room .room-fairy {
+  bottom: max(10%, calc(var(--quest-guide-height) + var(--quest-guide-inset) + 8px));
+}
+.dust-room :is(.quest-guide > svg, .adventure-keeper .keeper-character > .material-icon) {
+  width: var(--room-guide-art-size);
+  height: var(--room-guide-art-size);
+}
+.quest-guide-dialog #goalPanel { margin: 14px 0 0; text-align: left; }
+#dustPopup .care-dock {
+  position: absolute;
+  z-index: 35;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  bottom: 58px;
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100% - 82px);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 5px 22px #53604826;
+}
+#dustPopup .compact-name h2 { overflow-wrap: anywhere; }
+@media (min-width: 701px) {
+  #dustPopup .care-dock { width: min(var(--dialog-desktop-width), calc(100% - 32px)); }
+  #dustPopup .compact-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 16px;
+  }
+  #dustPopup .compact-merge { gap: 8px; }
+  .quest-guide-dialog .journey-content {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, .78fr);
+  }
+}
+@media (max-width: 700px) {
+  .room-open .dust-room,
+  .room-open .topbar { touch-action: pinch-zoom; }
+  :root.room-open,
+  .room-playfield {
+    --room-guide-art-size: 52px;
+    --quest-guide-height: calc(var(--room-guide-art-size) + 4px);
+    --quest-guide-inset: 10px;
+  }
+  .dust-room .room-fairy {
+    bottom: max(15%, calc(var(--quest-guide-height) + var(--quest-guide-inset) + 8px));
+  }
+  .quest-guide > span { display: none; }
+  /* The full-width toast sits above Nari and the placement buttons, so it never covers them. */
+  .room-open body:not(.modal-open):has(#roomQuestGuide) #toast { margin-block-end: var(--toast-room-lift); }
+}
+/* 고마움을 이어서 받을 때 알림 아래의 다른 받기 버튼도 바로 눌린다. 알림의 닫기 버튼은 그대로 쓴다. */
+body:has(#goalPanel [data-claim-wish]) #toast.show[data-kind="sparkle"] { pointer-events: none; }
+body:has(#goalPanel [data-claim-wish]) #toast.show[data-kind="sparkle"] #toastDismiss { pointer-events: auto; }
+body.toast-over-speech .room-dust.selected .life-bubble { visibility: hidden; }
+#toastMessage { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+:root { --toast-room-lift: calc(var(--size-primary-touch-target) + 3 * var(--space-related)); }
+/* While arranging, leave the finish and preview buttons free; wider rooms never reach them. */
+@media (max-width: 900px) {
+  .room-open body:not(.modal-open):has(.placement-mode):has(#main) #toast {
+    margin-block-end: var(--toast-room-lift);
+  }
+}
+.brand-dust {
+  background: url('./favicon.svg?v=round-dust') center / contain no-repeat;
+  font-size: 0 !important;
+}
+.room-open #main > .dust-room {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.galaxy-orbits {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.galaxy-orbits::before,
+.galaxy-orbits::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  width: min(76vw, 960px);
+  height: 28%;
+  border: 1px solid #adb9c526;
+  border-radius: var(--radius-circle);
+  transform: translate(-50%, -50%) rotate(-13deg);
+}
+.galaxy-orbits::after {
+  width: min(92vw, 1140px);
+  height: 36%;
+  border-style: dashed;
+  opacity: .7;
+}
+.room-open .dust-room :is(.rg-floor, .rg-window, .rg-attic, .rg-garden) { display: none; }
+.room-open .room-growth {
+  mask-image: linear-gradient(to bottom, transparent, black 18%);
+}
+.room-open .dust-room .rg-light {
+  background: radial-gradient(ellipse at 26% 25%, color-mix(in srgb, var(--tier-accent) 24%, transparent), transparent 67%);
+}
+.dust-room .galaxy-portal {
+  color: var(--color-text-secondary);
+  opacity: .7;
+}
+.galaxy-portal svg {
+  fill: #aab5c029;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+.dust-room .galaxy-portal span { color: var(--color-text-secondary); }
+.dust-room .room-dust .dust-name { color: var(--color-text-secondary); text-shadow: 0 1px 4px #0a0c10; }
+.dust-room .room-dust .dust-body > path:first-child { filter: drop-shadow(0 0 5px #d2dbe466); }
+.dust-room .room-speck { color: #c9d1d9; }
+.dust-room .empty-room-message { color: var(--color-text-secondary); }
+.dust-room :is(.room-plaque, .adventure-keeper, .room-memory-entry) {
+  background: var(--color-surface-inset);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+.dust-room :is(.room-plaque, .adventure-keeper, .room-memory-entry) :is(b, small, .plaque-house, .plaque-level, .plaque-arrow) {
+  color: var(--color-text-secondary);
+}
+.dust-room #adventureDoorStatus { background: var(--color-surface-inset); color: var(--color-text-secondary); }
+.dust-room .room-placement > small { color: var(--color-text-secondary); }
+.dust-room .birth-glow > small { background: var(--color-surface-inset); border-color: var(--color-border-subtle); color: var(--color-text-secondary); }
+@media (max-width: 700px) {
+  .dust-room .adventure-keeper { background: transparent; }
+}
+
+/* Leave the mobile header's 48px grid intact. */
+@media (min-width: 701px) {
+  .app-shell > .topbar .header-utilities {
+    margin-inline-start: auto;
+    width: auto;
+  }
+  .app-shell > .topbar .wallet small[data-short]::after { content: none; }
+  .app-shell > .topbar .wallet :is(.gold-wallet, .sparkle-wallet) small {
+    display: inline;
+    font-size: var(--text-caption);
+  }
+  .app-shell > .topbar :is(.brand, .wallet > button) {
+    min-inline-size: var(--size-reading-target);
+    min-block-size: var(--size-reading-target);
+  }
+  .app-shell > .topbar .wallet #settings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.topbar .header-life #lifeUnread:not(:empty) { display: block; }
+@media (max-width: 700px) {
+  .topbar .header-life #lifeUnread:not(:empty) {
+    width: var(--space-related);
+    height: var(--space-related);
+    top: var(--space-related);
+    background: var(--color-reward);
+    box-shadow: 0 0 0 2px var(--color-surface-page);
+  }
+}
+/* Extend the hit area without resizing the artwork or moving the drag anchor. */
+.room-decor button.decor[data-room-item]::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max(100%, var(--size-reading-target));
+  height: max(100%, var(--size-reading-target));
+}
+
+/* Follow the home badges so portraits elsewhere keep their resting face. */
+.dust-room :is(.room-fairy[data-badge="◉"], .adventure-keeper[data-badge]:not([data-badge=""]), .quest-guide.has-reward) .fairy-joy { display: inline; }
+.dust-room :is(.adventure-keeper[data-badge]:not([data-badge=""]), .quest-guide.has-reward) .fairy-eyes { display: none; }
+/* Drift inside the art without moving the button or its badge. */
+.dust-room :is(.room-fairy, .keeper-character, .quest-guide) > .fairy-art {
+  overflow: visible;
+  animation: none;
+}
+.dust-room .adventure-keeper .keeper-character { animation: none; }
+.dust-room .guide-lift { transform-origin: 28px 26px; }
+.dust-room .room-fairy { --lift-cycle: var(--motion-character-notes-slow); }
+.dust-room .keeper-character { --lift-cycle: var(--motion-blink); }
+.dust-room .quest-guide { --lift-cycle: var(--motion-nari-float); }
+.dust-room .room-fairy:not([data-badge="◉"]) > .comet-moa {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-quest-peach) 32%, transparent));
+}
+.dust-room .quest-guide:not(.has-reward) > .fairy-art {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-quest-lavender) 34%, transparent));
+}
+/* Separate periods keep horizontal turns out of step with the rise and fall. */
+@keyframes guide-sway {
+  0%, 100% { transform: translateX(var(--left-edge)); }
+  50% { transform: translateX(var(--right-edge)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room .fairy-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fairy-blink var(--motion-blink) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character .fairy-eyes { animation-delay: calc(-1 * var(--motion-fairy-float)); }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide .fairy-eyes { animation-delay: calc(-1 * var(--motion-fairy-wings)); }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide .guide-lift {
+    --left-edge: -3px;
+    --right-edge: 2px;
+    animation: nari-listen var(--lift-cycle) var(--motion-easing-gesture) infinite,
+               guide-sway calc(2 * var(--motion-character-notes-slow)) var(--motion-easing-gesture) calc(-1 * var(--motion-blink)) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character .guide-lift {
+    --left-edge: -4px;
+    --right-edge: 3px;
+    animation: lumi-drift var(--lift-cycle) var(--motion-easing-gesture) infinite,
+               guide-sway calc(2 * var(--motion-dust-float)) var(--motion-easing-gesture) calc(-1 * var(--motion-fairy-glance)) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .lumi-wings {
+    transform-origin: 26px 30px;
+    animation: lumi-breathe var(--motion-fairy-float-slow) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .nari-ring {
+    transform-origin: 28px 22px;
+    animation: nari-orbit var(--motion-blink) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .room-fairy .guide-lift {
+    --left-edge: -3px;
+    --right-edge: 4px;
+    animation: moa-drift var(--lift-cycle) var(--motion-easing-gesture) infinite,
+               guide-sway calc(2 * var(--motion-nari-float)) var(--motion-easing-gesture) calc(-1 * var(--motion-character-notes)) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy :is(.moa-left,.moa-right,.moa-star) {
+    transition: translate var(--motion-duration-long1) var(--motion-easing-gesture),
+                rotate var(--motion-duration-long1) var(--motion-easing-gesture),
+                scale var(--motion-duration-long1) var(--motion-easing-gesture);
+  }
+  .room-fairy { --fairy-response: moa-hop; }
+  .adventure-keeper { --fairy-response: lumi-welcome; }
+  .quest-guide { --fairy-response: nari-nod; }
+  html:not(.reduce-motion, .simple-effects) .dust-room :where(.room-fairy[data-badge="◉"], .adventure-keeper[data-badge]:not([data-badge=""]), .quest-guide.has-reward) .fairy-pose {
+    transform-origin: 27px 24px;
+    animation: var(--fairy-response) var(--motion-duration-extra-long4) var(--motion-easing-gesture);
+  }
+}
+@keyframes fairy-blink { 0%, 46%, 50%, 100% { scale: 1; } 48% { scale: 1 .08; } }
+@keyframes nari-listen {
+  0%, 100% { translate: 0 1px; rotate: 1.4deg; }
+  46% { translate: 0 -3px; rotate: -2deg; }
+}
+@keyframes nari-orbit { 50% { rotate: 4deg; } }
+@keyframes lumi-drift {
+  0%, 100% { translate: 0 1px; rotate: -2deg; }
+  32% { translate: 0 -4px; rotate: 3deg; }
+  59% { translate: 0 -.5px; rotate: -1deg; }
+  75% { translate: 0 -2px; rotate: 1deg; }
+}
+@keyframes lumi-breathe {
+  19% { scale: 1.03 1.16; }
+  38% { scale: .96 .91; }
+  54% { scale: 1.02 1.09; }
+  83% { scale: .98 .96; }
+}
+@keyframes moa-drift {
+  0%, 100% { translate: 0 1px; rotate: 1.5deg; }
+  54% { translate: 0 -3.5px; rotate: -2.5deg; }
+}
+@keyframes moa-hop {
+  12% { translate: 0 .6px; scale: 1.02 .97; }
+  35% { translate: 0 -3px; rotate: 2deg; scale: .99 1.02; }
+  56% { translate: 0 .5px; scale: 1.02 .98; }
+  74% { translate: 0 -1.3px; rotate: -.8deg; }
+}
+@keyframes lumi-welcome { 39% { translate: 0 -2.8px; rotate: 5deg; } 75% { translate: 0 .4px; rotate: -1deg; } }
+@keyframes nari-nod { 28% { translate: 0 1.8px; scale: 1.015 .96; } 51% { translate: 0 -.4px; } 72% { translate: 0 .8px; scale: 1.01 .98; } }
+
+/* Leave room for the gold badge without shifting the button. */
+.dust-room .room-fairy > .comet-moa { position: relative; left: -4px; }
+.room-fairy .moa-left { transform-origin: 16px 38px; }
+.room-fairy .moa-right { transform-origin: 26px 38px; }
+.room-fairy .moa-star { transform-origin: 20.5px 37.5px; }
+.room-fairy[data-badge="◉"] .moa-left { translate: -3px -2px; rotate: 34deg; }
+.room-fairy[data-badge="◉"] .moa-right { translate: 3px -2px; rotate: -34deg; }
+.room-fairy[data-badge="◉"] .moa-star { scale: 1.12; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .room-fairy .moa-tail {
+    transform-origin: 30px 17px;
+    animation: moa-trail var(--motion-character-notes-slow) var(--motion-duration-medium4) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy[data-badge="◉"] .moa-star {
+    animation: moa-shine var(--motion-fairy-float) var(--motion-easing-gesture) infinite;
+  }
+}
+@keyframes moa-trail { 50% { rotate: 5deg; scale: .99 .97; } }
+@keyframes moa-shine { 50% { rotate: 9deg; opacity: .83; } }
+
+/* Temporary expressions never change the button, reward badge or hit area. */
+.dust-room [data-mood]:not([data-mood="calm"],[data-mood="joy"]) .fairy-base { display: none; }
+.dust-room [data-mood="joy"] .fairy-joy { display: inline; }
+.dust-room [data-mood="joy"]:not(.comet-moa) .fairy-eyes { display: none; }
+.fairy-attitude { transform-origin: 26px 35px; }
+[data-fairy="fairy"] { --lean: -6deg; --lift: -2px; }
+[data-fairy="keeper"] { --lean: 5deg; --lift: -1px; }
+[data-fairy="nari"] { --lean: -9deg; --lift: -1.5px; }
+[data-mood="proud"] .fairy-attitude { translate: 0 var(--lift); scale: 1.025; }
+[data-mood="shy"] .fairy-attitude { rotate: var(--lean); translate: 0 1px; }
+[data-mood="shy"] .moa-star { translate: 0 -6px; }
+[data-mood="shy"] .moa-left,[data-mood="shy"] .moa-right { translate: 0 -5px; }
+[data-mood="shy"] .nari-ring { translate: 0 -5px; }
+[data-mood="shy"] .lumi-wings { transform: scaleX(.78); }
+[data-mood="sleep"] .fairy-attitude { scale: 1.02 .92; rotate: var(--lean); translate: 0 2px; }
+[data-mood="sleep"][data-fairy="keeper"] .fairy-attitude { rotate: -15deg; }
+[data-mood="sleep"] .nari-ring { translate: 0 2px; }
+[data-mood="bored"] .fairy-attitude { rotate: var(--lean); }
+[data-mood="surprise"] .fairy-attitude { scale: .97 1.04; }
+[data-mood="eager"] .fairy-attitude { translate: 0 var(--lift); rotate: calc(var(--lean) * -.45); }
+[data-mood="surprise"] .lumi-wings { transform: scaleX(1.06); }
+[data-mood="surprise"] .nari-ring { transform: rotate(-9deg); }
+.lumi-wings,.nari-ring { transform-origin: 28px 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room :is(.fairy-attitude,.nari-ring,.lumi-wings) {
+    transition: transform var(--motion-duration-long1) var(--motion-easing-gesture),
+                translate var(--motion-duration-long1) var(--motion-easing-gesture),
+                rotate var(--motion-duration-long1) var(--motion-easing-gesture),
+                scale var(--motion-duration-long1) var(--motion-easing-gesture);
+  }
+  html:not(.reduce-motion, .simple-effects) [data-mood="bored"] .moa-star { animation: fairy-play var(--motion-fairy-float) var(--motion-easing-gesture); }
+  html:not(.reduce-motion, .simple-effects) [data-mood="bored"] .nari-ring { animation: fairy-rock var(--motion-fairy-float) var(--motion-easing-gesture); }
+  html:not(.reduce-motion, .simple-effects) [data-mood="bored"] .lumi-star { animation: fairy-scan var(--motion-fairy-float) var(--motion-easing-gesture); }
+  html:not(.reduce-motion, .simple-effects) [data-mood="surprise"] .fairy-attitude { animation: fairy-startle var(--motion-duration-extra-long2) var(--motion-easing-gesture); }
+}
+@keyframes fairy-play { 35% { translate: -2px -2px; rotate: -20deg; } 70% { translate: 2px -1px; rotate: 20deg; } }
+@keyframes fairy-rock { 36% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } }
+@keyframes fairy-scan { 50% { translate: 2px -2px; opacity: .65; } }
+@keyframes fairy-startle { 35% { translate: 0 -2.5px; rotate: var(--lean); } 75% { translate: 0 .5px; } }
+[data-mood="proud"] .lumi-wings { transform: scaleX(.9); }
+[data-mood="proud"] .nari-ring { transform: rotate(6deg); }
+[data-mood="proud"] .moa-star { translate: 0 -1px; scale: 1.18; }
+[data-mood="eager"] .lumi-wings { transform: scaleX(1.055); }
+[data-mood="eager"] .moa-star { translate: 0 -1px; rotate: 15deg; }
+
+@keyframes moa-peek {
+  0%,100% { rotate: 1.5deg; }
+  52% { rotate: -2deg; translate: 0 -.55px; }
+}
+@keyframes moa-paddle {
+  from { rotate: -11deg; translate: 0 .45px; }
+  to { rotate: 11deg; translate: 0 -.45px; }
+}
+
+/* Moa's saved collect-all response. Keep the badge and the hit target stationary. */
+.room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-warm { stop-color: var(--moa-gold); }
+.room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-left { translate: -3px 1px; rotate: 42deg; }
+.room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-right { translate: 3px 1px; rotate: -42deg; }
+.room-fairy .moa-glint { transform-origin: 30px 17px; }
+.room-fairy .moa-rest { transform-origin: 22px 43px; }
+.dust-room .room-fairy .comet-moa :is(.moa-left,.moa-right,.moa-tail) { stroke: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) {
+    --moa-response: var(--motion-moa-collect) var(--motion-easing-gesture) var(--moa-elapsed) both;
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-warm {
+    stop-color: var(--moa-base);
+    animation: moa-gold var(--moa-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-rest {
+    animation: moa-proud var(--moa-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-glint {
+    animation: moa-glint var(--moa-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .room-fairy .comet-moa[data-mood="proud"]:not([data-gesture]) .moa-star {
+    animation: moa-heart var(--moa-response);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion,.simple-effects) .room-fairy [data-mood="proud"]:not([data-gesture]) :is(.moa-left,.moa-right) {
+    animation: moa-embrace var(--moa-response);
+  }
+  .moa-left { --hold-x: 2px; --hold-angle: -24deg; }
+  .moa-right { --hold-x: -2px; --hold-angle: 24deg; }
+}
+@keyframes moa-embrace {
+  15%, 27% { translate: var(--hold-x) -1px; rotate: var(--hold-angle); }
+  45%, 76% { translate: calc(-1.6 * var(--hold-x)) -2px; rotate: calc(-1.6 * var(--hold-angle)); }
+}
+@keyframes moa-gold {
+  8% { stop-color: var(--moa-base); }
+  34%, 64% { stop-color: var(--moa-gold); }
+}
+@keyframes moa-proud {
+  0%, 8%, 93%, 100% { scale: 1; rotate: 0deg; }
+  16% { scale: 1.03 .95; }
+  39% { scale: 1.025 1.055; rotate: -4deg; }
+  55% { scale: 1.01 1.035; rotate: 2deg; }
+}
+@keyframes moa-glint {
+  0%, 34%, 78%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  53% { translate: 1px -1.5px; rotate: 18deg; scale: 1.4 1.55; }
+}
+@keyframes moa-heart {
+  0%, 24%, 87%, 100% { scale: 1; rotate: 0deg; }
+  46% { scale: 1.36; rotate: -10deg; }
+  62% { scale: 1.1; rotate: 4deg; }
+}
+
+/* A saved return plays once after the report closes. Leave the door and count in place. */
+.keeper-character [data-fairy="keeper"] { overflow: visible; pointer-events: none; }
+.keeper-character [data-fairy="keeper"] :is(.lumi-left,.lumi-right) { stroke: none; }
+.keeper-character [data-homecoming] .lumi-light { stop-color: #acf0ff; }
+.keeper-character [data-homecoming] .lumi-left { translate: 4.3px -2.5px; }
+.keeper-character [data-homecoming] .lumi-right { translate: -4.3px -2.5px; }
+.keeper-character [data-homecoming] .lumi-wings {
+  transform-origin: 23px 34px;
+  scale: 1.1 1.16;
+}
+.keeper-character [data-homecoming] .lumi-star { transform-origin: 37px 13.5px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] {
+    --lumi-response: var(--motion-lumi-return) var(--motion-easing-gesture) var(--lumi-elapsed) both;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .fairy-attitude {
+    animation: lumi-rise var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-wings {
+    animation: lumi-open var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-left {
+    animation: lumi-left var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-right {
+    animation: lumi-right var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-light {
+    animation: lumi-moonlight var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-star {
+    animation: lumi-beacon var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .lumi-dust {
+    animation: lumi-dust var(--lumi-response);
+  }
+}
+@keyframes lumi-rise {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  12% { translate: 0 1px; }
+  36% { translate: 0 -2.2px; rotate: -5deg; }
+  65% { translate: 0 -1px; rotate: -2deg; }
+}
+@keyframes lumi-open {
+  0%, 100% { scale: 1; }
+  13% { scale: .94 .87; }
+  32% { scale: 1.16 1.26; }
+  51% { scale: 1.04 1.02; }
+  67% { scale: 1.08 1.16; }
+}
+@keyframes lumi-left {
+  0%, 9%, 94%, 100% { translate: 0 0; }
+  30%, 69% { translate: 4.3px -2.5px; }
+}
+@keyframes lumi-right {
+  0%, 13%, 98%, 100% { translate: 0 0; }
+  35%, 73% { translate: -4.3px -2.5px; }
+}
+@keyframes lumi-moonlight {
+  0%, 100% { stop-color: #77ddff; }
+  30%, 65% { stop-color: #acf0ff; }
+}
+@keyframes lumi-beacon {
+  0%, 12%, 69%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  35% { translate: .8px -1.8px; rotate: 16deg; scale: 1.23 1.32; }
+}
+@keyframes lumi-dust {
+  0%, 28%, 100% { translate: 0 0; opacity: 1; }
+  58% { translate: 6px -4px; opacity: 0; }
+  65% { translate: -3px 2px; opacity: 0; }
+}
+
+/* Quiet room gestures. Only SVG parts move, never the button or its badge. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room .room-fairy {
+    --rest-period: var(--motion-moa-breath);
+    --look-offset: var(--motion-moa-breath);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character {
+    --rest-period: var(--motion-lumi-breath);
+    --look-offset: var(--motion-duration-short1);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide {
+    --rest-period: var(--motion-nari-breath);
+    --look-offset: calc(2 * var(--motion-nari-float));
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .fairy-attitude {
+    transform-origin: 25px 42px;
+    animation: guide-breath var(--rest-period) var(--motion-easing-gesture) calc(-.5 * var(--look-offset)) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .fairy-base {
+    animation: guide-look var(--motion-fairy-glance) var(--motion-easing-gesture) calc(-1 * var(--look-offset)) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .lumi-star {
+    transform-origin: 37px 13.5px;
+    animation: lumi-sway var(--motion-lumi-breath) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .nari-gem {
+    transform-origin: 43px 29px;
+    animation: nari-roll var(--motion-blink) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .lumi-left {
+    animation: lumi-hand var(--motion-lumi-breath) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .lumi-right {
+    animation: lumi-hand var(--motion-lumi-breath) var(--motion-easing-gesture) var(--motion-duration-short4) infinite;
+  }
+  body.modal-open .dust-room :is(.room-fairy,.adventure-keeper,.quest-guide) [data-resting] * { animation-play-state: paused !important; }
+}
+@keyframes guide-breath {
+  0%, 100% { scale: 1; }
+  41% { scale: 1.014 1.032; }
+  78% { scale: 1.004 .994; }
+}
+@keyframes guide-look {
+  0%, 15%, 37%, 73%, 89%, 100% { translate: 0 0; }
+  19%, 27% { translate: -1.25px -.75px; }
+  77%, 82% { translate: .85px .55px; }
+}
+@keyframes lumi-sway {
+  0%, 100% { rotate: -5deg; }
+  39% { rotate: 9deg; scale: 1.06; translate: 0 -.9px; }
+  74% { rotate: -2deg; scale: .96; }
+}
+@keyframes lumi-hand {
+  36% { translate: 0 -1.25px; }
+  73% { translate: 0 .45px; }
+}
+@keyframes nari-roll {
+  0%, 18%, 84%, 100% { translate: 0 0; rotate: 0deg; }
+  45% { translate: -6px 1.4px; rotate: -34deg; }
+  62% { translate: -3.5px 1px; rotate: -14deg; }
+}
+
+/* Nari celebrates the saved mission after returning to the room. */
+.quest-guide [data-celebrating] .fairy-expression { display: none; }
+.quest-guide [data-celebrating] .nari-wink { display: inline; }
+.quest-guide [data-celebrating] .nari-left { --clap-x: 3.5px; }
+.quest-guide [data-celebrating] .nari-right { --clap-x: -3.5px; }
+.quest-guide [data-celebrating] :is(.nari-left,.nari-right) {
+  translate: var(--clap-x) -2px;
+  stroke: none;
+}
+.quest-guide [data-celebrating] .nari-gem {
+  transform-origin: 43px 29px;
+  scale: 1.18;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] {
+    --nari-response: var(--motion-nari-celebrate) var(--motion-easing-gesture) var(--nari-elapsed) both;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] :is(.nari-left,.nari-right) {
+    animation: nari-clap var(--nari-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] .nari-gem {
+    animation: nari-flash var(--nari-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] .fairy-expression {
+    display: inline;
+    animation: nari-smile var(--nari-response);
+    animation-timing-function: var(--motion-easing-step-end);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] .nari-wink {
+    animation: nari-wink var(--nari-response);
+    animation-timing-function: var(--motion-easing-step-end);
+  }
+}
+@keyframes nari-clap {
+  0%, 94%, 100% { translate: 0 0; }
+  14%, 40%, 67% { translate: calc(-.45 * var(--clap-x)) -1px; }
+  28%, 54% { translate: var(--clap-x) -2px; }
+}
+@keyframes nari-flash {
+  0%, 22%, 44%, 76%, 100% { scale: 1; rotate: 0deg; }
+  32%, 58% { scale: 1.42; rotate: 22deg; }
+}
+@keyframes nari-smile { 0%, 52%, 85%, 100% { opacity: 1; } 56%, 81% { opacity: 0; } }
+@keyframes nari-wink { 0%, 52%, 85%, 100% { opacity: 0; } 56%, 81% { opacity: 1; } }
+
+/* Room only. The head can tilt without moving the orbit, wing joints or target. */
+.dust-room .keeper-character .guide-head { transform-origin: 23px 34px; }
+.dust-room .quest-guide .guide-head { transform-origin: 28px 35px; }
+.dust-room .keeper-character .guide-foot-left { transform-origin: 20px 43px; }
+.dust-room .keeper-character .guide-foot-right { transform-origin: 27px 42px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-resting] {
+    --lumi-hop: var(--motion-blink) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-resting] .guide-head {
+    animation: lumi-peek var(--lumi-hop);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-resting] .lumi-wings {
+    animation: lumi-flutter var(--lumi-hop);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-resting] :is(.guide-foot-left,.guide-foot-right) {
+    animation: lumi-kick var(--lumi-hop);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-resting] .guide-foot-right {
+    animation-delay: var(--motion-duration-short4);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .keeper-character [data-homecoming] .guide-head {
+    animation: lumi-cheer var(--lumi-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-resting] :is(.guide-head,.fairy-base,.nari-right) {
+    animation: nari-ponder var(--motion-blink) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-resting] .fairy-base {
+    animation-name: nari-glance;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-resting] .nari-right {
+    animation-name: nari-reach;
+    stroke: none;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room .quest-guide [data-celebrating] .guide-head {
+    animation: nari-bow var(--nari-response);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting][data-watching] :is(.guide-head,.fairy-base,.nari-right) {
+    animation-play-state: paused;
+  }
+}
+@keyframes lumi-peek {
+  12% { rotate: -2deg; }
+  34% { rotate: 5deg; translate: 0 -.65px; }
+  54% { rotate: -2.5deg; }
+  76% { rotate: 1deg; }
+}
+@keyframes lumi-flutter {
+  0%, 46%, 86%, 100% { scale: 1; }
+  9%, 23%, 61% { scale: .96 .86; }
+  16%, 31% { scale: 1.09 1.18; }
+  72% { scale: 1.04 1.09; }
+}
+@keyframes lumi-kick {
+  0%, 8%, 52%, 90%, 100% { rotate: 0deg; translate: 0 0; }
+  21%, 68% { rotate: 14deg; translate: 0 -.65px; }
+  36%, 78% { rotate: -11deg; translate: 0 .55px; }
+}
+@keyframes lumi-cheer {
+  13% { rotate: 3deg; translate: 0 .85px; }
+  36% { rotate: -5deg; translate: 0 -.7px; }
+  59% { rotate: 3deg; }
+  76% { rotate: -1.5deg; }
+}
+/* The eyes lead the hand as the gem moves inwards at 45%. */
+@keyframes nari-glance {
+  0%, 14%, 72%, 100% { translate: 0 0; }
+  27% { translate: 1.45px .65px; }
+  48%, 57% { translate: .9px 1.15px; }
+}
+@keyframes nari-ponder {
+  0%, 20%, 82%, 100% { rotate: 0deg; }
+  43%, 55% { rotate: 4deg; }
+  72% { rotate: -1deg; }
+}
+@keyframes nari-reach {
+  0%, 29%, 77%, 100% { translate: 0 0; }
+  48%, 58% { translate: 1.45px -3.4px; }
+}
+@keyframes nari-bow {
+  19%, 42% { translate: 0 -.55px; }
+  29%, 55% { translate: 0 .65px; }
+  69% { rotate: 4deg; }
+  85% { rotate: -1deg; }
+}
+
+/* Keep the idle blink, but let the dragged star guide the open eyes. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .fairy-eyes {
+    transition: translate var(--motion-duration-short3) var(--motion-easing-gesture);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting][data-watching] .fairy-base {
+    animation-play-state: paused;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting][data-watching] .fairy-eyes {
+    translate: var(--look-x) var(--look-y);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting][data-watching] .fairy-attitude {
+    rotate: var(--look-tilt);
+  }
+}
+
+/* The moving star's speech can cover the guide or the drop target. */
+.dust-room.dragging-dust .room-dust.moving-item .life-bubble { visibility: hidden; }
+
+/* Cancel the body's 450ms turn locally, then replay it more slowly at the joint.
+   Both angles settle together even when the player reverses or releases. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-resting] .guide-follow {
+    rotate: calc(-1 * var(--look-tilt, 0deg));
+    transform: rotate(var(--look-tilt, 0deg));
+    transition: rotate var(--motion-duration-long1) var(--motion-easing-gesture),
+                transform var(--follow-time) var(--motion-easing-gesture);
+    animation: guide-settle var(--rest-period) var(--motion-easing-gesture)
+               calc(var(--follow-lag) - .5 * var(--look-offset)) infinite;
+  }
+  .moa-tail > .guide-follow {
+    transform-origin: 30px 17px;
+    --follow-time: var(--motion-duration-extra-long1);
+    --follow-lag: var(--motion-duration-short3);
+    --follow-stretch: 1.025 1.045;
+  }
+  .lumi-wings > .guide-follow {
+    transform-origin: 26px 30px;
+    --follow-time: var(--motion-duration-long4);
+    --follow-lag: var(--motion-duration-short2);
+    --follow-stretch: 1.012 1.06;
+  }
+  .nari-ring > .guide-follow {
+    transform-origin: 28px 22px;
+    --follow-time: var(--motion-duration-extra-long2);
+    --follow-lag: var(--motion-duration-short4);
+    --follow-stretch: 1 1.08;
+  }
+}
+@keyframes guide-settle {
+  0%, 78%, 100% { scale: 1; }
+  41% { scale: var(--follow-stretch); }
+}
+
+/* Scripted poses own the inner joints. Drift remains on the outer guide lift. */
+.dust-room svg[data-companion][data-gesture] :is(.fairy-base,.fairy-expression) { display:none; }
+.dust-room svg[data-companion][data-gesture] [data-joint="gestureFace"] { display:inline; }
+html .dust-room :is(.keeper-character,.quest-guide) svg[data-companion][data-gesture]
+:is(.fairy-pose,.fairy-attitude,.lumi-wings,.lumi-star,.nari-ring,.guide-follow,.guide-head,.nari-gem) {
+  animation:none;
+  transition:none;
+  rotate:none;
+  scale:none;
+  translate:none;
+  transform:none;
+}
+
+/* One morning or night pose replaces a solo idle turn. Keep the badge fixed. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-routine] {
+    /* The plume and spark can rise above the portrait during a stretch. */
+    overflow: visible;
+    pointer-events: none;
+    --routine-time: var(--motion-fairy-float) var(--motion-easing-gesture) var(--routine-elapsed) both;
+    --stretch-angle: -4deg;
+    --reach-width: 7.5px;
+    --cover-height: -5px;
+  }
+  .dust-room [data-routine][data-fairy="keeper"] { --stretch-angle: 3deg; --reach-width: 4.5px; }
+  .dust-room [data-routine][data-fairy="nari"] { --stretch-angle: 5deg; --reach-width: 5px; --cover-height: -8px; }
+  .dust-room [data-routine] .fairy-pose { transform-origin: 26px 38px; }
+  .dust-room [data-routine="stretch"] .fairy-pose { animation: guide-stretch var(--routine-time); }
+  .dust-room [data-routine="stretch"] :is(.moa-left,.lumi-left,.nari-left) {
+    --reach: -1;
+    animation: guide-reach var(--routine-time);
+  }
+  .dust-room [data-routine="stretch"] :is(.moa-right,.lumi-right,.nari-right) {
+    --reach: 1;
+    animation: guide-reach var(--routine-time);
+  }
+  .dust-room [data-routine="stretch"] :is(.lumi-left,.lumi-right,.nari-left,.nari-right) {
+    transform: rotate(calc(var(--reach) * -38deg));
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .dust-room [data-routine="yawn"] .fairy-pose { animation: guide-yawn var(--routine-time); }
+  .dust-room [data-routine="yawn"] .fairy-expression ellipse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: guide-mouth var(--routine-time);
+  }
+  .dust-room [data-routine="yawn"] :is(.moa-right,.lumi-right,.nari-right) {
+    animation: guide-cover var(--routine-time);
+  }
+}
+@keyframes guide-stretch {
+  0%, 100% { scale: 1; rotate: 0deg; translate: 0 0; }
+  14% { scale: 1.02 .96; translate: 0 1px; }
+  46%, 58% { scale: .98 1.055; rotate: var(--stretch-angle); translate: 0 -2px; }
+  85% { scale: 1.015 .99; translate: 0 .5px; }
+}
+@keyframes guide-reach {
+  0%, 12%, 94%, 100% { translate: 0 0; rotate: 0deg; }
+  42%, 57% { translate: calc(var(--reach) * var(--reach-width)) -4px; rotate: calc(var(--reach) * -64deg); }
+}
+@keyframes guide-yawn {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  39% { translate: 0 -2px; rotate: calc(-.55 * var(--lean)); }
+  76% { translate: 0 1.8px; rotate: calc(.4 * var(--lean)); }
+}
+@keyframes guide-mouth {
+  0%, 100% { scale: 1 .55; }
+  41%, 53% { scale: 1.55 1.55; }
+}
+@keyframes guide-cover {
+  0%, 12%, 90%, 100% { translate: 0 0; }
+  40%, 56% { translate: -3px var(--cover-height); }
+}
+
+/* A familiar guide keeps the same reward and the original 2.7s timeline. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar] {
+    --familiar-time: var(--motion-guide-welcome) var(--motion-easing-gesture) var(--familiar-elapsed) both;
+    overflow: visible;
+    pointer-events: none;
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar] .fairy-pose { transform-origin: 26px 38px; }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar][data-beaming] .fairy-base { display: none; }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar][data-fairy="fairy"] .fairy-pose { animation: moa-hello var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar="gold"] { --wave-start: 3px 1px; --wave-angle: -42deg; }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar][data-fairy="fairy"] .moa-right { animation: moa-wave var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar][data-fairy="keeper"] .fairy-pose { animation: lumi-hello var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar="welcome"] .lumi-left { animation: lumi-left var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar="welcome"] .lumi-right { animation: lumi-right var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar="welcome"] .lumi-star {
+    transform-origin: 37px 13.5px;
+    animation: lumi-beacon var(--familiar-time);
+  }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar][data-fairy="nari"] .fairy-pose { animation: nari-hello var(--familiar-time); }
+  html:not(.reduce-motion, .simple-effects) .dust-room [data-familiar="welcome"] .nari-ring { animation: nari-lower var(--familiar-time); }
+}
+@keyframes moa-hello {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 1px; rotate: -2deg; }
+  50% { translate: 0 -3px; rotate: -5deg; }
+  75% { translate: 0 -1px; rotate: 3deg; }
+}
+@keyframes moa-wave {
+  0%, 16%, 84%, 100% { translate: var(--wave-start, 0 0); rotate: var(--wave-angle, 0deg); }
+  33%, 67% { translate: 4px -2px; rotate: -88deg; }
+  50% { translate: 3px -1px; rotate: -38deg; }
+}
+@keyframes lumi-hello {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -1px; rotate: -3deg; }
+  50% { translate: 0 2px; rotate: -9deg; }
+  75% { translate: 0 -1px; rotate: -4deg; }
+}
+@keyframes nari-hello {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 1px; rotate: -3deg; }
+  50% { translate: 0 -3px; rotate: 6deg; }
+  75% { translate: 0 2px; rotate: 3deg; }
+}
+@keyframes nari-lower {
+  0%, 100% { translate: 0 -5px; }
+  27%, 84% { translate: 0 1px; }
+}
+
+/* Nari's Today card. Keep the frame, title and controls still. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) #modal:not(.hidden) #goalPanel .guide-fairy {
+    --nari-intro: var(--motion-nari-intro) var(--motion-easing-gesture) var(--guide-offset, 0ms);
+    --nari-drift: var(--motion-easing-gesture) var(--guide-offset, 0ms) infinite;
+  }
+  #goalPanel .guide-fairy svg { overflow: visible; pointer-events: none; }
+  #goalPanel .guide-fairy :is(.nari-left,.nari-right) { stroke: none; }
+  #goalPanel .guide-fairy .fairy-attitude {
+    transform-origin: 28px 40px;
+    animation: guide-breath var(--motion-nari-breath) var(--nari-drift);
+  }
+  #goalPanel .guide-fairy .fairy-pose {
+    transform-origin: 28px 36px;
+    animation: nari-card-float var(--motion-nari-float) var(--nari-drift),
+               nari-card-sway calc(2 * var(--motion-blink)) var(--nari-drift);
+  }
+  #goalPanel .guide-fairy .fairy-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fairy-blink var(--motion-blink) var(--nari-drift), nari-card-eyes var(--nari-intro);
+  }
+  html:not(.reduce-motion, .simple-effects) #modal:not(.hidden) #goalPanel .guide-fairy .fairy-joy {
+    display: inline;
+    opacity: 0;
+    animation: nari-card-smile var(--nari-intro);
+  }
+  #goalPanel .guide-fairy .nari-ring {
+    transform-origin: 28px 22px;
+    animation: nari-orbit var(--motion-blink) var(--nari-drift);
+  }
+  #goalPanel .guide-fairy .nari-gem {
+    transform-origin: 43px 29px;
+    animation: nari-roll var(--motion-blink) var(--nari-drift);
+  }
+  /* The earned journey already has its own bounce. */
+  #goalPanel .guide-intro .guide-fairy .nari-right {
+    animation: nari-card-wave var(--nari-intro);
+  }
+  #goalPanel .is-earned .guide-fairy .nari-right { animation: none; }
+}
+@keyframes nari-card-sway {
+  0%, 100% { transform: translateX(1.6px); }
+  50% { transform: translateX(-1.6px); }
+}
+@keyframes nari-card-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  41% { translate: 0 -2.4px; rotate: -2.2deg; }
+  76% { translate: 0 -.3px; rotate: 1deg; }
+}
+@keyframes nari-card-wave {
+  0%, 12%, 86%, 100% { translate: 0 0; }
+  36%, 64% { translate: 3.5px -5px; }
+  50% { translate: 4.5px -2px; }
+}
+@keyframes nari-card-eyes { 0%, 12%, 82%, 100% { opacity: 1; } 20%, 74% { opacity: 0; } }
+@keyframes nari-card-smile { 0%, 12%, 82%, 100% { opacity: 0; } 20%, 74% { opacity: 1; } }
+
+/* Star encounters. Keep the hit targets and reward badges stationary. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-resting][data-near-star] {
+    --near-time: var(--motion-duration-medium4) var(--motion-easing-gesture) both;
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-resting][data-near-star] :is(.moa-left,.moa-right) {
+    animation: moa-reach-star var(--near-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-resting][data-near-star] .lumi-wings {
+    animation: lumi-shelter var(--near-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-resting][data-near-star] .nari-gem {
+    animation: nari-guide-light var(--near-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-growth] {
+    --growth-time: var(--motion-guide-welcome) var(--motion-easing-gesture) var(--growth-elapsed) both;
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-growth] .lumi-wings {
+    animation: lumi-flourish var(--growth-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-growth][data-fairy="keeper"] .fairy-pose {
+    transform-origin: 23px 36px;
+    animation: lumi-leap var(--growth-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-growth][data-fairy="nari"] .guide-head {
+    animation: nari-acknowledge var(--growth-time);
+  }
+  html:not(.reduce-motion,.simple-effects) .dust-room [data-growth] .nari-gem {
+    transform-origin: 43px 29px;
+    animation: nari-trace var(--growth-time);
+  }
+}
+@keyframes moa-reach-star {
+  to { translate: 0 -1px; rotate: var(--look-tilt); }
+}
+@keyframes lumi-shelter {
+  62% { scale: 1.12 1.22; }
+  to { scale: 1.07 1.13; }
+}
+@keyframes nari-guide-light {
+  to { translate: calc(var(--look-x) * 2) var(--look-y); scale: 1.32; rotate: 18deg; }
+}
+@keyframes lumi-flourish {
+  0%, 16%, 88%, 100% { scale: 1; }
+  23%, 46% { scale: .94 .83; }
+  31%, 57% { scale: 1.14 1.24; }
+}
+@keyframes lumi-leap {
+  0%, 15%, 92%, 100% { translate: 0 0; rotate: 0deg; }
+  24% { translate: 0 1px; }
+  37% { translate: 0 -3.5px; rotate: 7deg; }
+  51% { translate: 0 .6px; rotate: -3deg; }
+  62% { translate: 0 -1.6px; rotate: 2deg; }
+}
+@keyframes nari-acknowledge {
+  0%, 37%, 96%, 100% { translate: 0 0; rotate: 0deg; }
+  55% { translate: 0 1.3px; rotate: 4deg; }
+  71% { translate: 0 -.7px; rotate: -2deg; }
+}
+@keyframes nari-trace {
+  0%, 29%, 95%, 100% { translate: 0 0; scale: 1; rotate: 0deg; }
+  58% { translate: -9px 2px; scale: 1.4; rotate: -48deg; }
+  73% { translate: -5px 1.5px; scale: 1.15; rotate: -25deg; }
+}
+
+/* Static mission poses retain the result-specific face instead of a fixed wink. */
+@media (prefers-reduced-motion: reduce) {
+  .quest-guide [data-celebrating]:is([data-mood="shy"],[data-mood="eager"]) .nari-wink { display: none; }
+  .quest-guide [data-celebrating]:is([data-mood="shy"],[data-mood="eager"]) .fairy-expression { display: inline; }
+}
+:is(.simple-effects,.reduce-motion) .quest-guide [data-celebrating]:is([data-mood="shy"],[data-mood="eager"]) .nari-wink { display: none; }
+:is(.simple-effects,.reduce-motion) .quest-guide [data-celebrating]:is([data-mood="shy"],[data-mood="eager"]) .fairy-expression { display: inline; }
+
+/* Popup portraits use their own pose. Only the SVG interior moves. */
+[data-panel-fairy] { pointer-events: none; overflow: visible; }
+[data-panel-fairy]:not([data-mood="joy"],[data-mood="calm"]) .fairy-base,
+[data-panel-fairy][data-mood="joy"]:not(.comet-moa) .fairy-eyes { display: none; }
+[data-panel-fairy][data-mood="joy"] .fairy-joy { display: inline; }
+#modal .star-greeting { position: relative; }
+#modal .discovery-guide:not([data-panel-fairy]) { display: none; }
+#modal .star-greeting .discovery-guide {
+  position: absolute;
+  inset-inline-end: 0;
+  top: min(72px,12svh);
+  translate: 0 -50%;
+  width: clamp(0px,calc(50% - min(72px,12svh) - 4px),56px);
+  height: auto;
+}
+#modal .trip-return .trip-heading > div { min-width: 0; overflow-wrap: anywhere; }
+/* Two friends stand close, with room for a hop or a stretch. */
+#modal .trip-heading:has(.return-friend) .trip-avatar { overflow: visible; }
+#modal .trip-heading .return-friend { margin-inline-start: calc(-1 * var(--space-related)); }
+#modal .trip-return .return-guide {
+  margin-inline-start: auto;
+  flex: none;
+  width: min(18%,52px);
+  height: auto;
+}
+.quest-medal .receipt-guide {
+  position: absolute;
+  inset-inline-start: 100%;
+  bottom: 0;
+  width: min(42%,16vw);
+  pointer-events: none;
+}
+.receipt-guide svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion,.simple-effects) [data-panel-fairy] {
+    --panel-loop: var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion,.simple-effects) [data-panel-fairy="intro"] {
+    --panel-hello: var(--motion-nari-intro) var(--motion-easing-gesture);
+  }
+  [data-panel-fairy][data-fairy="fairy"] { --panel-cycle: var(--motion-moa-breath); }
+  [data-panel-fairy][data-fairy="keeper"] { --panel-cycle: var(--motion-lumi-breath); }
+  [data-panel-fairy] .fairy-pose {
+    transform-origin: 26px 36px;
+    animation: nari-card-float var(--panel-cycle,var(--motion-nari-float)) var(--panel-loop);
+  }
+  [data-panel-fairy] .moa-tail { transform-origin: 30px 17px; animation: moa-trail var(--motion-moa-breath) var(--panel-loop); }
+  [data-panel-fairy] .moa-right { transform-origin: 26px 38px; animation: moa-wave var(--panel-hello); }
+  [data-panel-fairy] .lumi-wings { animation: lumi-flutter var(--panel-hello); }
+  [data-panel-fairy] .nari-ring { animation: nari-orbit var(--motion-blink) var(--panel-loop); }
+  [data-panel-fairy] .nari-right { animation: nari-card-wave var(--panel-hello); }
+}
+/* The first-trip medal can cover the whole return card until dismissal. */
+body:has(> .quest-receipt) #modal .return-guide :is(.fairy-pose,.lumi-wings) {
+  animation-play-state: paused;
+}
+[data-panel-fairy][data-mood="shy"] .nari-ring { translate: 0 -1px; }
+
+/* Slide the reflection along the forehead's local tilt. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .fairy-art .fairy-sheen {
+    animation: fairy-sheen calc(2 * var(--sheen-cycle, var(--motion-fairy-float))) var(--motion-easing-gesture) infinite;
+  }
+  .fairy-art[data-fairy="keeper"] { --sheen-cycle: var(--motion-fairy-float-slow); }
+  .fairy-art[data-fairy="nari"] { --sheen-cycle: var(--motion-nari-float); }
+}
+@keyframes fairy-sheen {
+  0%, 100% { opacity: .17; transform: translateX(-.65px) scaleX(.85); }
+  50% { opacity: .35; transform: translateX(.65px); }
+}
+
+/* Use the panel greeting instead of floating the entire shop icon twice. */
+.fairy-shop-card .fairy-portrait > .comet-moa { animation: none; }
+.fairy-portrait .moa-star { transform-origin: 20.5px 37.5px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion,.simple-effects) .fairy-portrait :is(.fairy-attitude,.moa-star,.moa-left,.moa-right) {
+    transition: translate var(--motion-duration-long1) var(--motion-easing-gesture),
+                rotate var(--motion-duration-long1) var(--motion-easing-gesture),
+                scale var(--motion-duration-long1) var(--motion-easing-gesture);
+  }
+}
+
+/* The badge clears both moving locks without changing the button or the gold gain. */
+.dust-room .room-fairy[data-badge="◉"]::after { top: -8px; right: -2px; }
+
+/* During authored gestures the SVG timeline owns these transforms. Room drift stays on guide-lift. */
+html .dust-room .room-fairy > .comet-moa[data-gesture] :is(.fairy-pose,.fairy-attitude,.moa-rest,.moa-star,.moa-tail,.moa-left,.moa-right,.fairy-eyes) {
+  transition: none;
+  animation: none;
+  translate: none;
+  rotate: none;
+  scale: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion,.simple-effects) .room-fairy .comet-moa:not([data-gesture]) [data-joint="head"] {
+    transform-origin: 22px 35px;
+    animation: moa-peek var(--motion-character-notes-slow) var(--motion-easing-gesture) infinite;
+  }
+  html:not(.reduce-motion,.simple-effects) .room-fairy .comet-moa:not([data-gesture]) [data-joint="footL"] ellipse {
+    transform-origin:20px 44px;
+    animation:moa-paddle var(--motion-fairy-float) var(--motion-easing-gesture) infinite alternate;
+  }
+  html:not(.reduce-motion,.simple-effects) .room-fairy .comet-moa:not([data-gesture]) [data-joint="footR"] ellipse {
+    transform-origin:28px 44px;
+    animation:moa-paddle var(--motion-fairy-float) var(--motion-easing-gesture) infinite alternate-reverse;
+  }
+}
+
+/* Visitors keep their normal room artwork, size and hit targets. */
+.room-playfield .sky-visit{position:absolute;inset:0;z-index:39;pointer-events:none}
+.room-playfield .room-dust.visit-transient{pointer-events:none;animation:none}
+.room-playfield .room-dust:is(.visit-approach,.visit-newborn){z-index:35}
+.room-playfield .visit-newborn .dust-lift{filter:drop-shadow(0 0 7px var(--color-currency-gold))}
+.room-playfield:has(.sky-visit) .life-bubble{visibility:hidden}
+.greeting-smile .star-eye :is(.eye-open,.eye-rest){animation:none!important;opacity:0!important}
+.greeting-smile .star-eye .eye-smile{opacity:1!important}
+.visit-spark{position:absolute;left:50%;top:4%;transform:translateX(-50%);opacity:0;pointer-events:none;color:var(--color-currency-gold);font-size:var(--type-section-title);text-shadow:0 0 6px currentColor}
+.visit-words{position:absolute;width:max-content;max-width:calc(100% - 12px);display:grid;justify-items:center;gap:var(--space-caption);text-align:center;text-wrap:balance;color:var(--color-text-primary);text-shadow:0 1px 4px var(--color-surface);background:color-mix(in srgb,var(--color-surface) 78%,transparent);padding:var(--space-related) var(--space-panel);border-radius:var(--radius-card)}
+.visit-words strong{font-size:var(--text-body)}
+.visit-words small{font-size:var(--type-metadata);color:var(--color-text-reading)}
+#main .visit-words :is(#visitNext,#visitStored)[hidden]{display:none}
+.visit-words button{pointer-events:auto}
+
+/* A crowded star says one line while it steps aside. */
+.room-playfield .room-dust.scooting{z-index:34}
+.scoot-words{position:absolute;z-index:38;width:max-content;max-width:min(260px,calc(100% - 12px));pointer-events:none;text-align:center;text-wrap:balance;word-break:keep-all;font-family:'Noto Serif KR',serif;font-weight:var(--type-weight-medium);font-size:var(--text-meta);line-height:var(--line-height-150);color:var(--color-text-primary);background:color-mix(in srgb,var(--color-surface) 78%,transparent);padding:var(--space-related) var(--space-panel);border-radius:var(--radius-card)}
+.scoot-words::after{content:"";position:absolute;left:var(--tail-x,50%);top:100%;translate:-50% 0;border:6px solid transparent;border-bottom:0;border-top-color:color-mix(in srgb,var(--color-surface) 78%,transparent)}
+.scoot-words[data-below="true"]::after{top:auto;bottom:100%;rotate:180deg}
+.room-playfield.touch-focus .scoot-words,.room-playfield:has(.care-dock) .scoot-words{display:none}
+
+/* Highlight the row without shifting its contents or covering the actions. */
+.storage-row-group>.storage-card.just-met{
+  position:relative;
+  isolation:isolate;
+}
+.storage-row-group>.storage-card.just-met::before{
+  content:"";
+  position:absolute;
+  inset:calc(0px - var(--space-action-row-outset));
+  z-index:-1;
+  pointer-events:none;
+  border-radius:var(--radius-button);
+  background-color:color-mix(in srgb,var(--color-action-primary) 14%,transparent);
+}
+.storage-row-group>.storage-card.just-met:focus:not(:focus-visible){outline:none}
+.storage-row-group>.storage-card.just-met:focus-visible{
+  outline:2px solid var(--color-focus);
+  outline-offset:var(--space-caption);
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  html:not(.reduce-motion,.simple-effects) .storage-row-group>.storage-card.just-met::before{
+    background-image:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--color-action-primary-hover) 10%,transparent) 50%,transparent 65%);
+    background-size:300% 100%;
+    background-position:0% 0;
+    animation:stored-arrival var(--motion-story-shimmer) var(--motion-easing-standard) 1;
+  }
+}
+@media (prefers-reduced-transparency:reduce){
+  html:not(.reduce-motion,.simple-effects) .storage-row-group>.storage-card.just-met::before{
+    background:var(--color-surface-hover);
+    animation:none;
+  }
+}
+@keyframes stored-arrival{from{background-position:100% 0}to{background-position:0% 0}}
+@media (forced-colors:active){
+  .storage-row-group>.storage-card.just-met::before{outline:2px solid Highlight}
+}
+
+/* Stored star search stays available while browsing a long shelf. */
+#storagePanel .stored-search{
+ position:sticky;top:env(safe-area-inset-top,0px);z-index:2;
+ margin-block:var(--space-action);background:var(--color-surface-page);
+ border-radius:var(--radius-field);
+}
+#storagePanel .stored-search input{
+ width:100%;min-height:var(--size-reading-target);font:inherit;font-size:var(--type-reading);
+ color:var(--color-text-primary);background:var(--color-surface-raised);
+ border:1px solid var(--color-border-subtle);border-radius:var(--radius-field);
+ padding-inline:var(--space-action) var(--size-reading-target);
+}
+#storedSearch::placeholder{color:var(--color-text-secondary);opacity:1}
+#storedSearch::-webkit-search-cancel-button{display:none}
+#storagePanel .stored-search button{
+ position:absolute;inset-inline-end:0;top:0;width:var(--size-reading-target);
+ min-height:var(--size-reading-target);display:grid;place-items:center;
+}
+#storagePanel .stored-result{color:var(--color-text-secondary);margin:var(--space-action) 0}
+#storagePanel .stored-result:empty,
+#storagePanel .stored-search button[hidden],
+#main #storagePanel .storage-row-group[hidden],
+#main #storagePanel .storage-row-group>.storage-card[hidden]{display:none}
+#storagePanel .stored-search~.storage-row-group>.storage-card{scroll-margin-top:calc(var(--size-reading-target) + var(--space-action))}
+
+/* Keep the star and its tap target together during a single ride. */
+.care-mode .room-playfield .room-dust.ring-rider{
+ animation-play-state:paused;z-index:36;
+}
+.room-playfield:has(.ring-rider) :is(.life-bubble,.scoot-words){visibility:hidden}
+#dustPopup #furnitureActions [data-furniture-play]{width:100%;max-width:none;margin-block:var(--space-related);overflow-wrap:anywhere}
+
+/* Nickname field with a suggestion button beside it. */
+#nicknameForm .nickname-row{display:flex;gap:var(--space-related)}
+#nicknameForm .nickname-row>.nickname-input{flex:1;min-width:0}
+/* QA-039: the text action under the form keeps a 44px touch row and an 8px gap from the submit button. */
+#modal #clearNickname{min-height:var(--size-reading-target);margin-top:var(--space-related)}
+#nicknameForm .nickname-row>.button{flex:none;display:inline-flex;align-items:center;gap:var(--space-related);white-space:nowrap}
+
+/* One non-interactive ribbon between the two real stars. */
+.light-exchange{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:36;fill:none;stroke-linecap:round}
+.room-playfield:has(.reunion-star) .life-bubble{visibility:hidden}
+.room-playfield:has(.light-friend) :is(.life-bubble,.scoot-words){visibility:hidden}
+.room-dust.light-friend:not(.greeting-smile) .dust-eyes .star-eye{--eye-open:1;--eye-rest:0;--eye-smile:0}
+.light-friend.greeting-smile[data-light-reply="wink"] .eye-left .eye-open,
+.light-friend.greeting-smile[data-light-reply="sleep"] .eye-rest{opacity:1!important}
+.light-friend.greeting-smile[data-light-reply="wink"] .eye-left .eye-smile,
+.light-friend.greeting-smile[data-light-reply="sleep"] .eye-smile{opacity:0!important}
+.light-friend.greeting-smile[data-light-reply="joy"] .base-mouth{transform-box:fill-box;transform-origin:center;scale:1.3 1.5}
+
+/* Merge on the existing sky, reserving space for the decision below it. */
+#skyMerge{position:fixed;inset:0;z-index:110;pointer-events:none;color:var(--color-text-primary)}
+.merge-tray{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,32rem);max-height:max(46dvh,17.5rem);overflow:auto;overscroll-behavior:contain;pointer-events:auto;display:grid;gap:var(--space-action);padding:var(--space-panel);padding-bottom:calc(var(--space-panel) + env(safe-area-inset-bottom));background:var(--color-surface-panel);border-radius:var(--radius-card) var(--radius-card) var(--radius-flat) var(--radius-flat);word-break:keep-all;overflow-wrap:anywhere}
+.merge-tray>b,.sky-merge-row>b{font-size:var(--type-item-title);line-height:var(--line-height-145)}
+.merge-tray small{font-size:var(--text-meta);line-height:var(--line-height-150)}
+.sky-merge-options{display:grid;gap:var(--space-related)}
+.merge-tray p,.merge-tray small{margin:0;color:var(--color-text-secondary);display:block}
+.sky-merge-row,.sky-merge-option{display:flex;align-items:center;justify-content:space-between;gap:var(--space-related)}
+/* QA-043: the tray's text action keeps the 44px touch target, and the bottom menu hides while the tray is open, like a popup. */
+.sky-merge-row .text-button{flex:none;margin:0;font-size:var(--text-body);min-width:var(--size-reading-target);min-height:var(--size-reading-target)}
+#skyMerge .merge-tray .button[data-merge-next]{margin:0}
+#skyMerge .merge-needs.is-ready p{display:flex;align-items:center;gap:var(--space-caption);color:var(--color-success-text)}
+#skyMerge .merge-needs ul{display:grid;gap:var(--space-caption);padding:0;margin:var(--space-related) 0 0;list-style:none}
+#skyMerge .merge-needs li{display:flex;align-items:center;gap:var(--space-related);line-height:var(--line-height-150)}
+#skyMerge .merge-needs svg{width:var(--size-icon-small);height:var(--size-icon-small)}
+#skyMerge .merge-needs li b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#skyMerge .merge-heading{margin-top:calc(-1 * var(--space-related));margin-bottom:calc(-1 * var(--space-caption))}
+#skyMerge .merge-heading b{min-width:0;overflow-wrap:anywhere}
+#skyMerge .merge-heading .close-icon-only{display:grid;place-items:center;width:var(--size-reading-target);padding:0;margin-inline-end:calc(-1 * var(--space-action));color:var(--color-text-secondary)}
+#skyMerge .close-icon-only .ui-icon{width:1.25rem;height:1.25rem}
+#skyMerge .merge-heading + p{line-height:var(--line-height-160)}
+.sky-merge-row .button{flex:1;min-width:0;width:auto}
+.sky-merge-option{padding:var(--space-action);background:var(--color-surface-raised);border-radius:var(--radius-card);color:inherit;text-align:left}
+.sky-merge-option .dust-art{width:3rem;height:3rem;flex:none}
+.sky-merge-option b{margin-left:auto;white-space:nowrap}
+.merge-memory{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-caption);font-size:var(--text-label);color:var(--color-text-secondary);word-break:keep-all}
+.merge-memory b{color:var(--color-text-primary)}
+.merge-actor{position:absolute;text-align:center}
+.merge-actor>.dust-art{display:block;width:100%;height:100%;position:relative;transform-origin:center}
+.merge-actor>.merge-grown{position:absolute;inset:0;opacity:0}
+.merge-actor>span:not(.dust-art){display:inline-block;position:relative;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:var(--text-label);border-radius:var(--radius-button);padding:var(--space-caption) var(--space-related);background:var(--color-surface-panel)}
+.merge-warmth,.merge-wave{position:absolute;inset:-45%;border-radius:var(--radius-circle);opacity:0}
+.merge-warmth{background:radial-gradient(closest-side,var(--color-text-primary),transparent)}
+.merge-wave{border:1px solid var(--color-text-primary)}
+#skyMerge[data-phase=playing] :is(.merge-tray,.merge-actor>span:not(.dust-art)),.care-mode .room-dust.merge-source{visibility:hidden;pointer-events:none}
+body:has(.merge-actor) .care-mode .room-dust:not(.merge-source){opacity:.4}
+body:has(#skyMerge) :is(.life-bubble,.care-dock){visibility:hidden}
+body:has(#skyMerge) .app-shell > .navigation{visibility:hidden;pointer-events:none}
+#skyMerge.result-above .merge-tray{top:calc(env(safe-area-inset-top) + 4rem);bottom:auto;border-radius:var(--radius-card)}
+
+/* The horizon moves more slowly than the foreground. */
+.room-playfield.one-sky{touch-action:none;overflow:clip}
+.one-sky [data-beyond]{pointer-events:none!important}
+.one-sky [data-beyond] .life-bubble{visibility:hidden!important}
+.one-sky [data-clipped]{visibility:hidden!important}
+.galaxy-sky .planet-arc{
+ position:absolute;left:-110%;top:57%;width:320%;height:114%;
+ border:1px solid;border-radius:var(--radius-circle);pointer-events:none;
+}
+.galaxy-sky:has(> .planet-arc) .level-horizon ~ .gl-art{clip-path:none}
+@media(prefers-reduced-motion:no-preference){
+html:not(.reduce-motion) .galaxy-sky .planet-arc{translate:var(--planet-shift,0px) 0}
+html:not(.reduce-motion) .galaxy-sky:has(+ .app-shell .one-sky:not([data-wide])) :is(.level-horizon,.gl-art){
+ will-change:transform;scale:1.16 1;translate:var(--sky-depth,0%) 0;
+}
+}
+.one-sky:not([data-wide]) :is(.birth-glow,.birth-slot,.night-figure,.galaxy-portal,.room-speck,.room-growth-ornament){
+ margin-left:var(--sky-shift);
+}
+.one-sky[data-scrolling] :is(.rg-prop,.room-speck,.selection-aura),
+.galaxy-sky:has(+ .app-shell .one-sky[data-scrolling]) :is(.gl-sparks,.gl-trails) i{animation-play-state:paused!important}
+.one-sky[data-scrolling] .daily-sparkle-drops{visibility:hidden!important;pointer-events:none!important}
+.one-sky::before{
+ content:"";position:absolute;inset:0 -30%;pointer-events:none;translate:calc(var(--sky-shift) * .28) 0;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--color-surface-container-lowest) 45%,transparent),transparent 38% 62%,color-mix(in srgb,var(--color-surface-container-lowest) 45%,transparent)),
+ radial-gradient(ellipse at 30% 26%,color-mix(in srgb,var(--color-surface) 40%,transparent),transparent 68%);
+ opacity:var(--mist);
+}
+.one-sky .room-placement>small{display:none}
+.topbar:has(.sky-beacon){position:relative}
+.topbar .sky-beacon{
+ position:absolute;z-index:2;top:100%;left:50%;translate:-50% 0;
+ width:min(52%,240px);height:var(--size-reading-target);color:var(--color-text-primary);
+ opacity:0;pointer-events:none;transition:opacity var(--motion-duration-medium1);
+}
+.topbar .sky-beacon[hidden]{display:none}
+.topbar .sky-beacon:is([data-lit],:has(:focus-visible)){
+ opacity:1;transition-duration:var(--motion-duration-short2);
+}
+.topbar .sky-beacon[data-lit] .sky-pan{pointer-events:auto}
+.sky-beacon .sky-pan{
+ position:absolute;inset:-4px 0 auto;appearance:none;inline-size:100%;block-size:100%;
+ margin:0;padding:0;border:0;opacity:0;cursor:ew-resize;touch-action:none;
+}
+.sky-beacon .sky-pan::-webkit-slider-thumb{appearance:none;width:var(--sky-window);height:var(--size-reading-target)}
+.sky-beacon .sky-pan::-moz-range-thumb{width:var(--sky-window);height:var(--size-reading-target);border:0}
+.sky-beacon span{
+ pointer-events:none;position:absolute;top:0;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 30%,transparent) 20% 80%,transparent)
+}
+.sky-beacon span::before,.sky-beacon span::after{
+ content:"";position:absolute;top:50%;left:calc((100% - var(--sky-window)) * var(--sky-progress));
+ width:var(--sky-window);translate:0 -50%;border-radius:var(--radius-pill)
+}
+.sky-beacon span::before{
+ height:16px;background:radial-gradient(ellipse,var(--color-sparkle-glow),transparent 70%);
+}
+.sky-beacon span::after{
+ height:3px;background:linear-gradient(90deg,transparent,var(--color-sparkle-glow) 12%,currentColor 43% 57%,var(--color-sparkle-glow) 88%,transparent);
+}
+.sky-beacon:has(:focus-visible) span{outline:1px solid currentColor;outline-offset:var(--space-caption)}
+@media(prefers-reduced-motion:reduce){.topbar .sky-beacon{transition:none}}
+.app-shell .one-sky .room-dust.story-speaking.selected .life-bubble:not(:empty){
+ --speech-width:min(var(--speech-hug,220px),220px,72cqw);
+ padding:var(--space-caption) var(--space-related);
+ text-align:center;
+}
+@media(max-height:640px){
+ .app-shell .one-sky .room-dust.story-speaking.selected:not(.pickup-space,[data-speech-below="true"]) .life-bubble:not(:empty){
+  bottom:calc(50% + 32px);
+ }
+}
+
+.app-shell .care-mode .room-dust .life-bubble:empty{display:none!important}
+.app-shell .care-mode .room-dust .life-bubble[data-speaking]{
+ display:block!important;position:absolute;pointer-events:none;
+ --speech-width:min(var(--speech-hug,220px),220px,72cqw);
+ width:var(--speech-width);max-width:none;min-width:0;box-sizing:border-box;
+ left:calc(50% + clamp(12px - var(--room-x),0px - var(--speech-width) / 2,100cqw - var(--room-x) - var(--speech-width) - 12px));
+ top:auto;bottom:calc(100% + 5px);translate:0 0;
+}
+.app-shell .care-mode .room-dust[data-speech-below="true"] .life-bubble[data-speaking]{top:calc(100% + 5px);bottom:auto}
+.app-shell .care-mode .room-dust .life-bubble[data-speaking],.room-playfield #dustPopup .touch-words{
+ background:var(--color-surface-raised);color:var(--color-text-primary);border-radius:var(--radius-field);
+ text-align:center;line-height:var(--line-height-155);padding:var(--space-caption) var(--space-related);
+ white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
+.room-playfield #dustPopup .touch-words{
+ position:absolute;z-index:31;left:50%;translate:-50% 0;pointer-events:none;
+ width:max-content;max-width:min(88cqw,280px);font-size:var(--text-body);
+}
+
+/* 홈의 주인공은 별이다. 그림만 키우고 누르는 영역과 자리는 그대로 둔다.
+   별을 눌러 가까이 볼 때(touch-focus)는 이미 크게 보이므로 더 키우지 않는다. */
+.dust-room { --home-star-scale: 1.25; }
+.dust-room .room-dust .dust-art > svg { scale: var(--home-star-scale); }
+.room-playfield.touch-focus .room-dust[data-touch-phase] .dust-art > svg { scale: 1; }

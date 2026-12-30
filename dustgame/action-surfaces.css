@@ -1,0 +1,310 @@
+/* Shared action treatments. A button's size, position and semantics stay independent.
+   Deliberately exclude text links, tabs, form controls, game objects and card edges. */
+:is(#main, #modal, #startup, #skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button) {
+  --action-bg: var(--color-button-neutral);
+  --action-fg: var(--color-button-on-neutral);
+  --action-hover: var(--color-button-neutral-hover);
+  --action-pressed: var(--color-button-neutral-pressed);
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--action-bg);
+  color: var(--action-fg);
+}
+:is(#main, #modal, #skyMerge) .button.secondary.action-accent {
+  --action-bg: var(--color-button-accent);
+  --action-fg: var(--color-button-on-accent);
+  --action-hover: var(--color-button-accent-hover);
+  --action-pressed: var(--color-button-accent-pressed);
+}
+:is(#main, #modal, #startup, #skyMerge) .button.primary:not(.reward) {
+  --action-bg: var(--color-button-primary);
+  --action-fg: var(--color-button-on-primary);
+  --action-hover: var(--color-button-primary-hover);
+  --action-pressed: var(--color-button-primary-pressed);
+}
+/* :not(.text-button) keeps this as strong as the shared neutral rule above (QA-046). */
+:is(#main, #modal, #skyMerge) .button.reward:not(.text-button) {
+  --action-bg: var(--color-reward);
+  --action-fg: var(--color-on-reward);
+  --action-hover: var(--color-reward-hover);
+  --action-pressed: var(--color-reward-pressed);
+}
+/* Override existing panel-specific glass finishes without changing their layout. */
+:is(#main#main, #modal#modal, #startup, #skyMerge#skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):is(:enabled, :disabled, [aria-disabled="true"]) {
+  background: var(--action-bg);
+  color: var(--action-fg);
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  :is(#main#main, #modal#modal, #startup, #skyMerge#skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):enabled:not([aria-disabled="true"]):hover {
+    background: var(--action-hover);
+    box-shadow: none;
+  }
+}
+:is(#main#main, #modal#modal, #startup, #skyMerge#skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):enabled:not([aria-disabled="true"]):active {
+  background: var(--action-pressed);
+  box-shadow: none;
+}
+:is(#main, #modal, #startup, #skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):is(:disabled, [aria-disabled="true"]) {
+  --action-bg: var(--color-button-disabled);
+  --action-fg: var(--color-button-on-disabled);
+  opacity: 1;
+}
+/* Disabled actions remain readable, including shortage/requirement details. */
+:is(#main#main, #modal#modal, #skyMerge#skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):is(:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  background: var(--color-button-disabled);
+  color: var(--color-button-on-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+:is(#main#main, #modal#modal, #skyMerge#skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):is(:disabled, [aria-disabled="true"]) small {
+  opacity: 1;
+  color: var(--color-button-disabled-detail);
+}
+:is(#main, #modal, #skyMerge) .button:is(.secondary, .primary, .reward):not(.text-button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+:is(#main, #modal, #skyMerge) .button.primary:not(.text-button)::after { content: none; }
+
+/* Full-width actions wrap instead of shrinking their label or hit area.
+   Compact icons, tabs and the reader controls keep their own dimensions. */
+:is(#main, #modal, #skyMerge) button.button.full:is(.primary,.reward,.secondary):not(.action-compact,.action-icon,.text-button) {
+  min-block-size: var(--size-reading-target);
+  padding: var(--space-related) var(--space-panel);
+  font-size: var(--text-body);
+  line-height: var(--line-height-145);
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+:is(#main, #modal, #skyMerge) button.button.full:is(.primary,.reward,.action-large):not(.action-compact,.action-icon,.text-button) {
+  min-block-size: var(--size-action-large);
+}
+:is(#main, #modal) button.text-button:is([data-clear-target],[data-collect-target],[data-fold-goals],[data-shared-story],[data-recipe],#detailMix) {
+  min-block-size: var(--size-reading-target);
+  min-inline-size: var(--size-reading-target);
+}
+:is(#main, #modal) button.text-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Shop story entry uses the same full-width card footer as all themes. */
+#main #shopPanel .furniture-card > .furniture-story-footer {
+  gap: var(--space-related);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#main #shopPanel .furniture-story-footer > .ui-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+#main #shopPanel .furniture-story-footer > small {
+  font-size: var(--type-metadata);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shop artwork sits directly on the shared card surface, without a lighting oval. */
+#main #shopPanel .furniture-card .furniture-picture { background: transparent; }
+
+/* Final observation uses the same minimum reading target as compact actions. */
+#modal .final-letters :is(button[data-flip], button[data-detail]) {
+  min-block-size: var(--size-reading-target);
+}
+
+/* Secondary actions keep their hit area, surface and artwork stationary. */
+:is(#main, #modal, #skyMerge) button:is(.secondary, .text-button, .card-footer-action, .star-link),
+:is(#main, #modal) [data-card-surface="group"]:has(> button:is(.secondary, .text-button, .card-footer-action, .star-link):only-child) {
+  --motion-button-scale: 1;
+}
+:is(#main, #modal, #skyMerge) button:is(.secondary, .text-button, .card-footer-action, .star-link):active {
+  transform: none;
+}
+.action-motion-label {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) .action-motion-label {
+    transition: scale var(--motion-button-release);
+  }
+  html:not(.reduce-motion, .simple-effects, [data-card-pointer="direct"]) button:enabled:not([aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"], .is-locked, .is-selected, .selected, .active):hover .action-motion-label {
+    scale: var(--motion-secondary-label-scale);
+  }
+}
+
+#modal .story-reader-page .modal-body > p.story-body + .button {
+  margin-block-start: var(--space-action);
+}
+#modal .story-reader-page .modal-body > p.story-body:has(+ .button) {
+  margin-block-end: 0;
+}
+#modal .reader-navigation[data-reader-controls] > .button {
+  width: auto;
+  min-width: var(--size-reading-target);
+  min-height: var(--size-reading-target);
+}
+#modal .reader-navigation .reader-count {
+  opacity: 1;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+#modal [data-reader-controls] .reader-next { grid-column: 3; }
+
+/* Reserve a separate row for the dock at every scroll position. */
+#modal[data-presentation="page"] > .modal-card.story-reader-page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+#modal[data-presentation="page"] > .story-reader-page > .modal-body {
+  grid-area: 2 / 1 / 3 / 2;
+  min-height: 0;
+  overflow-y: auto;
+  padding-block-end: var(--space-panel);
+}
+#modal .story-reader-page > .reader-navigation.story-page-nav {
+  grid-area: 3 / 1 / 4 / 2;
+  z-index: 1;
+  justify-self: center;
+  width: min(calc(100% - 2 * var(--space-panel)), 22rem);
+  grid-template-columns: var(--size-reading-target) minmax(0, 8rem) var(--size-reading-target);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-related);
+  margin: 0 0 calc(var(--space-related) + env(safe-area-inset-bottom, 0px));
+  padding: 0;
+  pointer-events: none;
+  background: transparent;
+}
+#modal .reader-navigation[data-reader-controls] > .button {
+  pointer-events: auto;
+  justify-self: center;
+  border: 1px solid var(--color-glass-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-panel);
+  color: var(--color-text-primary);
+}
+#modal .reader-navigation[data-reader-controls] > .reader-arrow {
+  width: var(--size-reading-target);
+  height: var(--size-reading-target);
+  padding: 0;
+}
+#modal .reader-navigation[data-reader-controls] > .reader-list {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 var(--space-related);
+  width: 100%;
+  line-height: var(--line-height-120);
+}
+#modal .reader-navigation[data-reader-controls] > .reader-arrow:disabled {
+  color: var(--color-button-on-disabled);
+  opacity: .45;
+  cursor: default;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #modal .reader-navigation[data-reader-controls] > .button {
+    background: var(--color-glass-card);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #modal .reader-navigation[data-reader-controls] > .button {
+    background: var(--color-surface-panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+#modal [data-reader-controls] > button:not(:disabled):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#modal .modal-card .modal-body p.story-body {
+  max-inline-size: 38rem;
+  margin-inline: auto;
+  color: var(--color-text-primary);
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: var(--line-height-175);
+}
+#modal .story-body .story-passage {
+  display: block;
+}
+#modal .story-body .story-passage + .story-passage {
+  margin-block-start: var(--space-related);
+}
+#modal .shared-record-reader .story-body + .shared-detail-return {
+  margin-block-start: 0;
+}
+
+#modal .reader-navigation[data-reader-controls] > .reader-list {
+  padding-inline: var(--space-caption);
+}
+#modal .reader-list > span,
+#modal .room-chapter-actions,
+#modal .trip-return-actions button:has(.ui-icon),
+#modal .nari-current-goal button:has(> .ui-icon),
+:is(#main,#modal) button[data-collect-target] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-related);
+}
+#modal .reader-list > span { gap: var(--space-caption); }
+#modal .room-chapter-actions { flex-direction: column; }
+#modal .room-chapter-actions button { width: 100%; }
+#modal .reader-count { white-space: nowrap; }
+:is(#main,#modal) :is([data-collect-target],.reader-list,.trip-return-actions button,.nari-current-goal button) .ui-icon {
+  flex: none;
+  width: var(--size-icon-default);
+  height: var(--size-icon-default);
+}
+
+:is(#main,#modal,#skyMerge) .payment-label,
+:is(#main,#modal,#skyMerge) .currency-price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-caption);
+  font-variant-numeric: tabular-nums;
+}
+:is(#main,#modal,#skyMerge) .payment-label {
+  width: 100%;
+  flex-wrap: wrap;
+  column-gap: var(--space-related);
+  line-height: var(--line-height-140);
+}
+:is(#main,#modal,#skyMerge) .currency-price { white-space: nowrap; }
+:is(#main,#modal,#skyMerge) .currency-price .ui-icon {
+  width: var(--size-icon-small);
+  height: var(--size-icon-small);
+  flex: none;
+}
+:is(#main,#modal,#skyMerge) .currency-price [data-icon="gold"] { color: var(--color-currency-gold); }
+:is(#main,#modal,#skyMerge) .currency-price [data-icon="sparkle"] { color: var(--color-currency-sparkle); }
+
+:is(#main,#modal,#skyMerge) .payment-label.is-short,
+#main :is([data-buy-material],[data-trip-buy]) .payment-label {
+  flex-direction: column;
+  row-gap: 0;
+}
+:is(#main,#modal,#skyMerge) .payment-label.is-short > span:last-child {
+  font-size: var(--text-label);
+  font-weight: var(--type-weight-regular);
+}

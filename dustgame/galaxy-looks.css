@@ -1,0 +1,804 @@
+.gl-art,.gl-art>span,.gl-sample,.gl-preview{overflow:hidden;isolation:isolate}
+.gl-art,.gl-art>span{position:absolute;inset:0;pointer-events:none}
+.gl-art{z-index:0}
+.gl-haze{opacity:.9;background-size:cover}
+.gl-lilac{background:radial-gradient(ellipse at 15% 68%,#cc84f05e,transparent 48%),radial-gradient(ellipse at 73% 24%,#7e80ff68,transparent 46%),linear-gradient(135deg,transparent 22%,#c18ce329,transparent 70%)}
+.gl-tide{background:radial-gradient(ellipse 85% 40% at 87% 75%,#073343 42%,#52d9c34f 65%,transparent 79%),radial-gradient(ellipse at 10% 24%,#258f995e,transparent 62%),linear-gradient(40deg,#0a405a80,transparent)}
+.gl-eclipse{background:radial-gradient(circle at 74% 38%,#0b1425 0 12%,#e6f9ff 12.4%,#81cff8b5 13%,#497de259 16%,transparent 29%),radial-gradient(ellipse at 74% 38%,#48a0fa52,transparent 67%)}
+.gl-dawn{background:linear-gradient(147deg,transparent 21%,#934e8755 34%,#f5948875 44%,#ffe7a691 47%,#e4c0ff5e 49%,#5e90efa1 53%,#40478066 61%,transparent 82%),radial-gradient(ellipse at 18% 77%,#c3794f55,transparent 52%)}
+.gl-dawn::after,.gl-lilac::after{content:"";position:absolute;inset:0;background:url('./assets/galaxy-stars.svg') 40% 65%/auto 380px;mask-image:linear-gradient(147deg,transparent 30%,black 48%,transparent 68%)}
+.gl-sparks i{position:absolute;background:var(--light);border-radius:var(--radius-circle);width:var(--size);height:var(--size);box-shadow:0 0 6px var(--light)}
+.gl-sparks i:nth-child(7n+1)::after{content:"";position:absolute;inset:-100% 25%;background:var(--light);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.gl-trails i{position:absolute;top:11%;right:12%;height:1px;width:24%;transform:rotate(-34deg);background:linear-gradient(90deg,#fff,#9bd3ffa1,transparent);box-shadow:0 1px 8px #92b5fc55}
+.gl-trails i:nth-child(2){top:58%;right:44%;width:17%;animation-delay:calc(-1 * var(--motion-dust-float))}
+.gl-trails i:nth-child(3){top:36%;right:23%;width:19%;animation-delay:calc(-.5 * var(--motion-dust-float))}
+.gl-edge i{position:absolute;inset:7% -18% 68%;border:1px solid #e7c28880;border-radius:var(--radius-circle);transform:rotate(-11deg)}
+.gl-edge i+i{inset:70% -20% 5%;transform:rotate(12deg)}
+.gl-edge i::after{content:"✦";position:absolute;top:100%;left:50%;transform:translate(-50%,-50%);color:#ffe5ac;text-shadow:0 0 8px #f6cd80}
+.gl-edge.gl-lace i{border-style:dashed;border-color:#dad8ffc4}
+.gl-edge.gl-lace i::after{content:"☾";color:#dfd6ff;font-size:1.35rem}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion,.simple-effects) :is(.gl-preview,.galaxy-sky) .gl-trails i{animation-name:gl-shoot;animation-duration:calc(2 * var(--motion-dust-float));animation-iteration-count:infinite}
+ html:not(.reduce-motion,.simple-effects) :is(.gl-preview,.galaxy-sky) .gl-pulse .gl-sparks i{animation:gl-drift var(--motion-fairy-float-slow) var(--motion-easing-gesture) var(--delay) infinite alternate}
+}
+@keyframes gl-shoot{0%,68%{opacity:0;transform:rotate(-34deg) translateX(65%)}75%{opacity:1}96%,100%{opacity:0;transform:rotate(-34deg) translateX(-160%)}}
+@keyframes gl-drift{from{opacity:.35;transform:translate(-2px,7px)}to{opacity:1;transform:translate(3px,-8px)}}
+.gl-studio{display:grid;gap:var(--space-related);min-width:0;color:var(--color-text-reading);font-size:var(--text-body);line-height:var(--line-height-155)}
+.gl-studio{grid-template-columns:minmax(0,1fr);padding:var(--space-panel);text-align:start}
+.gl-tabs,.gl-decide,.gl-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-related)}
+.gl-tabs{grid-template-columns:1fr 1.35fr 1.15fr 1.1fr;gap:0;border-bottom:1px solid var(--color-border-subtle)}
+.gl-studio :is([data-look-tab],[data-look-pick]){min-width:0;min-height:var(--size-reading-target);border:none;background:transparent;color:var(--color-text-secondary);font:inherit;font-size:var(--text-label);padding:0;cursor:pointer;overflow-wrap:anywhere}
+.gl-tabs [aria-pressed=true]{color:var(--color-text-primary);box-shadow:inset 0 -2px var(--color-action-primary);font-weight:var(--type-weight-bold)}
+.gl-preview,.gl-sample,.gl-cover{position:relative;border-radius:var(--radius-card);background:var(--color-surface-page) url('./assets/galaxy-stars.svg') center/auto 500px}
+.gl-preview{height:clamp(118px,20dvh,204px);display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:var(--space-action) var(--space-panel);box-sizing:border-box}
+.gl-preview::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 52%,var(--color-glass-surface))}
+.gl-preview :is(strong,small){position:relative;z-index:2;color:var(--color-text-primary);text-shadow:0 1px 4px var(--color-shadow)}
+.gl-studio .gl-preview small{font-size:var(--type-metadata);background:var(--color-glass-overlay);border-radius:var(--radius-pill);padding:var(--space-caption) var(--space-related);color:var(--color-text-primary)}
+.gl-preview strong{font-size:var(--text-body-large)}
+.gl-options [data-look-pick]{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);text-align:start;border-radius:var(--radius-button);background:var(--color-surface-raised);color:var(--color-text-primary);line-height:var(--line-height-135)}
+.gl-sample{height:clamp(44px,7dvh,72px);border-radius:var(--radius-flat);background-size:auto 200px}
+.gl-name{padding:var(--space-related);word-break:keep-all;font-weight:var(--type-weight-semibold)}
+.gl-studio .gl-name small{display:block;font-size:var(--type-metadata);font-weight:var(--type-weight-regular);color:var(--color-text-secondary)}
+.gl-options [data-equipped=true] small{color:var(--color-success-text)}
+.gl-options [aria-pressed=true]::before{content:"";position:absolute;inset:0;border:2px solid var(--color-action-primary);border-radius:inherit;z-index:1}
+.gl-options .gl-selected{position:absolute;z-index:1;top:var(--space-related);right:var(--space-related);width:var(--size-icon-default);height:var(--size-icon-default);border-radius:var(--radius-circle);color:var(--color-action-on-primary);background:var(--color-action-primary);pointer-events:none}
+.gl-wallet{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-caption)}
+.gl-wallet{margin-top:var(--space-caption);font-size:var(--type-metadata);font-variant-numeric:tabular-nums}
+.gl-wallet [data-short=true]{color:var(--color-error-text)}
+.gl-studio .gl-note{font-size:var(--type-metadata);color:var(--color-text-secondary);word-break:keep-all}
+.gl-studio .button{min-height:var(--size-reading-target);min-width:0;white-space:normal}
+/* The studio cover previews the equipped sky without a foreground illustration.
+   A shared title icon identifies the studio; the middle/right area is artwork. */
+.gl-cover{overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) var(--size-icon-default);align-items:center;width:100%;border:none;color:var(--color-text-primary);gap:var(--space-related);min-height:var(--size-cover-min);text-align:start;padding:var(--space-action) var(--space-panel);margin-bottom:var(--space-related)}
+.gl-cover>.gl-art{container-type:size;left:37%;right:-9%;mask-image:linear-gradient(to right,transparent,currentColor 24%)}
+.gl-cover .level-horizon{z-index:0}
+.gl-cover>.level-horizon ~ .gl-art .gl-eclipse{left:50%;width:min(100%,230cqh);transform:translate(-74%,-7%)}
+@media (max-width:360px){
+ .gl-cover .gl-cover-copy{grid-column:1/3;max-width:76%}
+}
+.gl-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,var(--color-glass-overlay),var(--color-glass-surface) 42%,transparent 70%)}
+/* The opaque horizon covers the card inset. Paint that same edge above the sky. */
+.gl-cover:has(>.level-horizon)::before{border-radius:inherit;box-shadow:inherit}
+.gl-cover-copy,.gl-cover-next{position:relative;z-index:2;min-width:0;color:var(--color-text-primary)}
+.gl-cover-copy{grid-column:1;display:grid;gap:var(--space-caption);text-shadow:0 1px 4px var(--color-shadow)}
+.gl-cover-title{display:flex;align-items:center;gap:var(--space-related)}
+.gl-cover-title>.ui-icon{flex:none}
+.gl-cover-title>span{min-width:0;overflow-wrap:anywhere}
+.gl-cover small{display:block;color:inherit}
+.gl-cover-next{grid-column:3;display:grid;place-items:center;filter:drop-shadow(0 1px 4px var(--color-shadow))}
+/* The map uses shared group dividers, progress and footer controls. */
+#modal .gl-road{margin-block:var(--space-action) var(--space-panel);color:var(--color-text-reading)}
+#modal #missionProgress .gl-road{background:transparent;border-radius:var(--radius-flat);margin-block-end:0}
+#modal .gl-meter{padding-block:var(--space-panel);display:grid;gap:var(--space-related)}
+#modal .gl-meter .theme-progress{margin:0;color:var(--color-text-primary);font-size:var(--type-item-title)}
+#modal .gl-meter .growth-track{background:var(--color-progress-track)}
+#modal .gl-chapter{margin-block:var(--space-action)}
+#modal :is(.gl-road,.gl-chapter) .gl-stop{
+ display:grid;grid-template-columns:5ch minmax(0,1fr);align-items:baseline;text-align:start;
+ gap:var(--space-action);margin:0;padding-block:var(--space-action);font-size:var(--text-body);
+}
+#modal .gl-chapter .gl-stop{padding-block:var(--space-caption)}
+#modal .gl-stop b{color:var(--color-text-secondary);font-size:var(--type-metadata);font-variant-numeric:tabular-nums;white-space:nowrap}
+#modal .gl-goals{display:grid;gap:var(--space-caption);color:var(--color-text-reading);word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:430px){.gl-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The map owns one group surface. Its chapter headers and bodies share the same inset. */
+#modal #roomList .rooms-intro {
+  padding: 0;
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+#modal #roomList .room-decades { padding: var(--space-panel); }
+#modal #roomList .room-decades details[data-card-surface="row"] { padding: 0; }
+#modal #roomList .room-decades summary.chapter-list-row {
+  padding-inline: 0;
+  gap: var(--space-related);
+  color: var(--color-text-primary);
+}
+#modal #roomList .room-decades summary.chapter-list-row::after { content: none; }
+#modal #roomList .room-decades summary.chapter-list-row > span {
+  color: inherit;
+  min-inline-size: 0;
+}
+#modal #roomList .room-decades summary.chapter-list-row small {
+  font-size: var(--type-metadata);
+  color: var(--color-text-secondary);
+}
+#modal #roomList .room-decades details[open] > summary:not(.is-locked) > .ui-icon { transform: rotate(90deg); }
+#modal #roomList .room-decades details > .room-chapter-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  margin: 0;
+  max-width: 100%;
+  padding-block-end: var(--space-action);
+}
+#modal #roomList .room-chapter-body > :is(p,.gl-chapter,.growth-levels),
+#modal #roomList .room-chapter-actions > button { margin: 0; }
+#modal #roomList .room-chapter-body > p { color: var(--color-text-reading); }
+#modal #roomList .room-chapter-actions { display: flex; }
+#modal #roomList .room-chapter-actions > button { flex: 1 1 auto; min-inline-size: 0; }
+/* Read the chapter as one group: disclosure, unlocks, then the cost table.
+   The timeline still owns the progress marker; the rows do not become cards. */
+#modal #roomList .room-chapter-body {
+  gap: var(--space-panel);
+  padding-block-end: var(--space-panel);
+}
+#modal #roomList .room-decades .growth-step + .growth-step > details[data-card-surface="row"] {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal #roomList .room-decades .gl-chapter {
+  display: grid;
+  gap: 0;
+  padding-block-start: 0;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal #roomList .room-decades .gl-chapter .gl-stop {
+  padding-block: var(--space-action);
+  gap: var(--space-related);
+}
+#modal #roomList .room-decades .gl-chapter .gl-stop:last-child { padding-block-end: 0; }
+#modal #roomList .room-decades .gl-chapter .gl-stop + .gl-stop {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal #roomList .room-decades summary.chapter-list-row {
+  min-block-size: var(--size-reading-target);
+  border-radius: var(--radius-field);
+}
+#modal #roomList .room-decades summary.chapter-list-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-block-start: 1px solid var(--color-border-subtle);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-160);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--color-text-reading);
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels :is(th, td) {
+  padding: var(--space-action) var(--space-caption);
+  vertical-align: middle;
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels th:first-child {
+  width: 23%;
+  padding-inline-start: var(--space-related);
+  text-align: start;
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels thead th:nth-child(2) { width: 25%; }
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels :is(th, td):nth-child(2) { text-align: center; }
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels :is(th, td):last-child {
+  padding-inline-end: var(--space-related);
+  text-align: end;
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels thead th {
+  padding-block: var(--space-related);
+  font-size: var(--type-metadata);
+  color: var(--color-text-secondary);
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tbody tr {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tbody th {
+  font-weight: var(--type-weight-bold);
+  color: var(--color-text-primary);
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tr[aria-current="step"] {
+  background-color: var(--color-surface-tag);
+  color: var(--color-text-primary);
+}
+#modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tr[aria-current="step"] small {
+  margin-inline-start: var(--space-caption);
+  color: var(--color-action-primary);
+  font-size: var(--type-metadata);
+  font-weight: var(--type-weight-semibold);
+}
+@media (max-width: 767px) {
+  #modal :is(#roomList,.dev-galaxy-comparison) .growth-levels th:first-child { width: 25%; }
+  #modal :is(#roomList,.dev-galaxy-comparison) .growth-levels thead th:nth-child(2) { width: 26%; }
+  #modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tbody :is(th, td) { padding-block: var(--space-related); }
+  #modal :is(#roomList,.dev-galaxy-comparison) .growth-levels tr[aria-current="step"] small { display: block; margin-inline-start: 0; }
+}
+
+/* DEV comparison shares the growth-map table, but gives equal room to both levels. */
+#modal #devGalaxySummary .dev-galaxy-comparison .growth-levels { border-block-start: 0; }
+#modal #devGalaxySummary .dev-galaxy-comparison .growth-levels th:first-child { width: 36%; }
+#modal #devGalaxySummary .dev-galaxy-comparison .growth-levels thead th:nth-child(2) { width: 32%; }
+#modal #devGalaxySummary .dev-galaxy-comparison .growth-levels :is(th,td):last-child { text-align: center; }
+#modal #devGalaxySummary .dev-galaxy-comparison .growth-levels tr[data-changed="true"] td:last-child { color: var(--color-action-primary); font-weight: var(--type-weight-bold); }
+#modal #devGalaxySummary .dev-galaxy-comparison > p { padding: var(--space-panel); }
+
+/* Current expansion is actionable; later milestones and optional planning costs
+   share the chapter surface without repeating completed/current rows. */
+:is(#main,#modal) :is(.galaxy-expansion,.growth-summary) .room-next-unlocks {
+  display: grid;
+  gap: var(--space-caption);
+  margin: 0;
+  padding-inline-start: var(--space-panel);
+  color: var(--color-text-reading);
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+}
+#modal #roomList .room-map-final {
+  color: var(--color-text-primary);
+  font-size: var(--type-item-title);
+}
+#modal #roomList .room-map-section-title {
+  margin: 0 0 var(--space-related);
+  font-size: var(--type-item-title);
+}
+#modal #roomList .room-decades details.room-past-chapters {
+  min-inline-size: 0;
+  padding: 0;
+  background: transparent;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal #roomList .room-decades details.room-past-chapters > summary {
+  padding-inline: 0;
+  font-size: var(--text-body);
+  text-align: start;
+}
+#modal #roomList .room-decades details.room-past-chapters > summary > span {
+  flex: 1 1 auto;
+  color: inherit;
+  text-align: start;
+}
+/* Reuse the shared disclosure icon; suppress the older chapter pseudo-chevron. */
+#modal #roomList .room-decades details.room-past-chapters > summary::after {
+  content: none;
+  display: none;
+}
+#modal #roomList .room-chapter-body .growth-levels {
+  margin: 0;
+}
+
+/* Nari Today owns the unfinished tutorial; retain existing shared card and row roles. */
+#modal .quest-guide-dialog #goalPanel > .shelter-memory-card {
+  margin: 0;
+  padding: var(--space-panel);
+  min-inline-size: 0;
+  text-align: start;
+}
+#modal #goalPanel .memory-overview .memory-action-copy { min-inline-size: 0; text-align: start; }
+#modal #goalPanel .memory-overview > small { white-space: nowrap; }
+
+/* Growth story archive: a single surface with flat, shared record rows. */
+#modal .galaxy-stories { display: grid; gap: var(--space-panel); min-inline-size: 0; }
+#modal .galaxy-stories[data-card-surface="card"] { padding: var(--space-panel); }
+#modal #roomList[data-compact] .galaxy-stories {
+  gap: 0;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+#modal #roomList[data-compact] .growth-summary {
+  padding-inline: var(--space-panel);
+}
+#modal .galaxy-stories .galaxy-archive[open] + .galaxy-shortcuts { display: none; }
+#modal .galaxy-stories :is(.galaxy-rewards,.galaxy-archive) {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+#modal #roomList .galaxy-stories .ui-disclosure-summary {
+  padding-inline: var(--space-panel);
+  color: var(--color-action-primary);
+}
+#modal #roomList .galaxy-stories .galaxy-rewards > summary,
+#modal .galaxy-stories [data-story-reward-ready] small { color: var(--color-reward); }
+#modal #roomList .galaxy-stories .galaxy-rewards .ui-disclosure-summary,
+#modal #roomList .galaxy-stories[data-card-surface="card"] .galaxy-archive > .ui-disclosure-summary {
+  padding-inline: 0;
+}
+#modal .galaxy-stories .growth-timeline {
+  padding: var(--space-related) var(--space-panel);
+  gap: var(--space-related);
+}
+#modal .galaxy-story-art {
+  display: grid;
+  place-items: center;
+  color: var(--color-reward);
+  padding-block: var(--space-action);
+}
+#modal .galaxy-story-art svg { width: var(--size-cover-min); height: var(--size-cover-min); }
+#modal .galaxy-stories details[open] > summary.chapter-list-row > .ui-icon { transform: rotate(90deg); }
+#modal .galaxy-stories details > summary.chapter-list-row::after { content: none; }
+#modal .galaxy-stories details { min-inline-size: 0; }
+#modal .galaxy-stories .shared-record-row { inline-size: 100%; }
+#modal .galaxy-stories .shared-record-row > span { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* 은하계 홈과 공방 미리보기에서 같은 지평선과 장식 농도를 쓴다. */
+.level-horizon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.galaxy-sky:has(.level-horizon)::before,.galaxy-sky:has(.level-horizon)::after,
+.galaxy-sky:has(.level-horizon) + .app-shell .planet-landscape,
+.galaxy-sky:has(.level-horizon) + .app-shell .room-growth .rg-light{display:none}
+.level-horizon ~ .gl-art{clip-path:polygon(0 0,100% 0,100% 61.71%,90% 59.96%,80% 58.65%,70% 57.73%,60% 57.18%,50% 57%,40% 57.18%,30% 57.73%,20% 58.65%,10% 59.96%,0 61.71%)}
+.level-horizon ~ .gl-art .gl-haze{opacity:.32;mask-image:linear-gradient(transparent,currentColor 18%,currentColor 45%,transparent 79%)}
+.level-horizon ~ .gl-art .gl-eclipse{opacity:.38;transform:translate(-7%,-9%);mask-image:radial-gradient(ellipse 26% 27% at 74% 38%,currentColor 69%,transparent)}
+.level-horizon ~ .gl-art .gl-tide{opacity:.4;transform:translateY(-9%);mask-image:linear-gradient(transparent 9%,currentColor 35%,currentColor 62%,transparent 72%)}
+.level-horizon ~ .gl-art :is(.gl-sparks,.gl-edge){opacity:.54}
+.level-horizon ~ .gl-art .gl-trails{opacity:.36}
+
+/* One next-level preview for the shop, Nari and the growth map. */
+:is(#main,#modal) .galaxy-expansion {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--space-related);
+  padding: 0;
+  text-align: start;
+  min-inline-size: 0;
+}
+#modal #roomList .galaxy-expansion {
+  margin: var(--space-action) 0;
+  padding-inline: var(--space-panel);
+  padding-block-end: var(--space-panel);
+}
+:is(#main,#modal) [data-growth-sky] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: var(--space-action) var(--space-panel);
+  background: var(--color-surface-inset);
+}
+[data-growth-sky] .level-horizon {
+  z-index: -1;
+  mask-image: linear-gradient(to right,transparent, var(--color-glass-overlay));
+}
+:is(#main,#modal) [data-growth-sky] h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--type-item-title);
+}
+:is(#main,#modal) .expansion-gains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-caption) var(--space-related);
+  font-size: var(--type-metadata);
+  color: var(--color-text-secondary);
+}
+:is(#main,#modal) .galaxy-expansion .room-payment {
+  border-block-start: 1px solid var(--color-border-subtle);
+  padding-block-start: var(--space-action);
+}
+:is(#main,#modal) .galaxy-expansion .room-payment-options {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: var(--space-related);
+}
+:is(#main,#modal) .galaxy-expansion .room-payment-options > .button {
+  grid-template-columns: minmax(0,1fr);
+  padding-inline: var(--space-caption);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(#main,#modal) .growth-prices [data-icon="gold"] { color: var(--color-currency-gold); }
+:is(#main,#modal) .growth-prices [data-icon="sparkle"] { color: var(--color-currency-sparkle); }
+:is(#main,#modal) .galaxy-expansion .room-payment-options :is(span,small) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(#main,#modal) .galaxy-expansion .room-payment-options > .button:not(:disabled) small {
+  color: var(--color-text-reading);
+  opacity: 1;
+}
+#modal #roomList .galaxy-current .ui-disclosure-summary b {
+  font-size: var(--text-body);
+}
+:is(#main,#modal) .galaxy-expansion .room-payment-options small {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+@media (max-width: 360px) {
+  :is(#main,#modal) [data-growth-sky] {
+    padding: var(--space-related);
+  }
+  :is(#main,#modal) .galaxy-expansion {
+    gap: var(--space-caption);
+  }
+  :is(#main,#modal) .galaxy-expansion .room-payment {
+    padding-block-start: var(--space-related);
+  }
+}
+#modal .galaxy-stories .chapter-list-row :is(b,small) {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+@media (max-width: 360px) {
+  #modal .galaxy-stories .growth-timeline {
+    padding-inline: var(--space-related);
+  }
+  #modal .galaxy-stories .growth-step .chapter-list-row {
+    padding-inline: var(--space-action);
+  }
+}
+
+/* Shared rows in the inline plan and the standalone map. */
+#modal #roomList[data-compact] > details.galaxy-plan {
+  background: transparent;
+  padding: 0 var(--space-panel);
+  margin: 0;
+  border-block-start: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-flat);
+}
+#modal #roomList .galaxy-plan > .ui-disclosure-summary {
+  padding-inline: 0;
+  min-height: var(--size-reading-target);
+}
+#modal #roomList .room-decades .chapter-list-row b {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#modal #roomList .room-map-final {
+  padding: var(--space-panel);
+  margin: 0;
+  text-align: start;
+}
+#modal #roomList .galaxy-links .chapter-list-row {
+  width: 100%;
+  min-height: var(--size-reading-target);
+}
+#modal #roomList .galaxy-links { border-block-start: 1px solid var(--color-border-subtle); }
+#modal #roomList:has(.galaxy-archive[open]) [data-growth-result] [data-room-story] { display: none; }
+
+#modal #roomList .galaxy-plan > .ui-disclosure-summary > span {
+  text-align: start;
+  word-break: keep-all;
+}
+#modal #roomList .galaxy-plan > .ui-disclosure-summary::after { content: none; }
+#modal #roomList .galaxy-plan > summary > .ui-icon { color: var(--color-action-primary); }
+
+:is(#main,#modal) .growth-summary {
+  display: grid;
+  gap: var(--space-related);
+  text-align: start;
+}
+:is(#main,#modal) [data-growth-sky] small {
+  color: var(--color-action-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.reduce-motion,.simple-effects) [data-growth-sky] .level-horizon {
+    animation: growth-sunrise var(--motion-duration-extra-long3) var(--motion-easing-emphasized-decelerate);
+  }
+}
+@keyframes growth-sunrise {
+  from { opacity: 0; transform: translateY(35%); }
+  60% { filter: brightness(1.8); }
+}
+#main .shop-galaxy-body [data-growth-result] [data-room-story] {
+  padding-inline: 0;
+}
+
+/* Growth rows. A disclosure inside a padded card gets a rounded feedback surface around its text. */
+:is(#main#main,#modal#modal) .ui-disclosure > .ui-disclosure-summary[data-card-item] {
+  margin-inline: calc(-1 * var(--space-related));
+  padding-inline: var(--space-related);
+  border-radius: var(--radius-field);
+}
+/* The map and the shop link open the same stack of independent cards. */
+#modal .quest-guide-dialog #missionProgress {
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+#modal #roomList[data-compact] {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--space-panel);
+}
+#modal#modal #roomList[data-compact] > :is(.galaxy-current,.galaxy-rewards,.galaxy-plan,.galaxy-links) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#modal#modal #roomList[data-compact] > :is(.galaxy-current,.galaxy-plan) + :is(.galaxy-plan,.galaxy-links) {
+  margin-block-start: calc(var(--space-related) - var(--space-panel));
+}
+#modal#modal #roomList[data-compact] > .galaxy-current > :not(summary) { margin-inline: var(--space-panel); }
+#modal#modal #roomList[data-compact] :is(.galaxy-current,.galaxy-rewards,.galaxy-archive,.galaxy-plan) > .ui-disclosure-summary {
+  margin-inline: 0;
+  padding: var(--space-action) var(--space-panel);
+  min-height: var(--size-action-large);
+  border-radius: var(--radius-field);
+}
+#modal#modal #roomList[data-compact] :is(button,summary)[data-card-item] {
+  border-radius: var(--radius-field);
+}
+#modal#modal #roomList .room-decades summary.chapter-list-row {
+  padding-inline: var(--space-related);
+  margin-inline: calc(-1 * var(--space-related));
+  width: calc(100% + 2 * var(--space-related));
+}
+#modal#modal #roomList[data-compact] .ui-disclosure-summary > span > b {
+  font-size: var(--type-item-title);
+  font-weight: var(--type-weight-bold);
+  line-height: var(--line-height-145);
+}
+#modal#modal #roomList[data-compact] :is(.ui-disclosure-summary,.chapter-list-row) > .ui-icon {
+  flex: 0 0 var(--space-panel);
+  inline-size: var(--space-panel);
+  block-size: var(--space-panel);
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+#modal#modal #roomList[data-compact] > .galaxy-expansion {
+  margin: 0;
+  gap: 0;
+  padding: var(--space-related) var(--space-panel);
+}
+#modal #roomList .expansion-preview {
+  display: grid;
+  gap: var(--space-caption);
+  padding: var(--space-action) 0 var(--space-action) var(--space-section);
+  text-align: start;
+}
+:is(#main,#modal) .galaxy-expansion .expansion-preview .room-next-unlocks {
+  list-style: none;
+  padding: 0;
+  word-break: keep-all;
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .expansion-gains strong {
+  color: var(--color-action-primary);
+  font-weight: var(--type-weight-semibold);
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .expansion-gains {
+  color: var(--color-text-reading);
+  font-size: var(--text-body);
+  gap: var(--space-related) var(--space-panel);
+  padding-block-end: var(--space-action);
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .expansion-gains span { white-space: nowrap; }
+#modal#modal #roomList .growth-prize header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+  grid-column: 1 / -1;
+}
+#modal#modal #roomList .growth-prize header small { text-align: end; }
+#modal#modal #roomList .growth-prize header b {
+  margin: 0;
+  color: var(--color-reward);
+  font-size: var(--type-item-title);
+  white-space: nowrap;
+}
+#modal#modal #roomList .growth-prize > div b { margin: 0; }
+#modal #roomList .growth-prize strong {
+  color: var(--color-reward);
+  font-size: var(--type-section-title);
+  white-space: nowrap;
+}
+#modal#modal #roomList .growth-path {
+  background: radial-gradient(ellipse at top right,color-mix(in srgb,var(--color-action-primary) 24%,transparent),transparent 80%),var(--color-surface-raised);
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .growth-unlock small { color: var(--color-action-primary); }
+#modal#modal #roomList .galaxy-plan > .room-decades {
+  padding: var(--space-related) var(--space-panel);
+  margin: var(--space-related) 0 0;
+}
+/* Consecutive level rows share a divider. Their padding supplies both sides. */
+#modal #roomList .galaxy-plan .growth-timeline { gap: 0; }
+#modal #roomList .galaxy-plan .growth-step:not(:last-child)::after { bottom: 0; }
+#modal #roomList .galaxy-plan .growth-levels td:last-child { text-wrap: balance; }
+#modal #roomList .galaxy-plan .growth-levels thead th:nth-child(2) { padding-inline: 0; }
+#modal#modal #roomList .galaxy-rewards .growth-prize {
+  margin-block-start: var(--space-related);
+}
+#modal#modal #roomList .galaxy-expansion .room-payment:has(.growth-prices) {
+  padding-block-start: var(--space-action);
+  gap: var(--space-related);
+}
+#modal#modal #roomList .galaxy-expansion .growth-prices {
+  margin: 0;
+}
+#modal#modal #roomList[data-compact] > .galaxy-stories { padding: 0; border: 0; }
+#modal#modal #roomList[data-compact] :is(.galaxy-shortcuts,.galaxy-links) {
+  padding-inline: 0;
+  background: transparent;
+  border-radius: var(--radius-flat);
+}
+#modal#modal #roomList[data-compact] :is(.galaxy-shortcuts,.galaxy-links) > .chapter-list-row {
+  padding: var(--space-action) var(--space-panel);
+  min-height: var(--size-action-large);
+}
+#modal#modal #roomList[data-compact] .galaxy-archive:not([open]) + .galaxy-shortcuts { border-block-start: 1px solid var(--color-border-subtle); }
+#modal#modal #roomList[data-compact] > .gl-road { margin-block: 0; border-block-start: 1px solid var(--color-border-subtle); }
+#modal#modal #roomList[data-compact] > .gl-road > .gl-stop { padding-block: 0 var(--space-panel); border-block-start: 0; }
+#modal#modal #roomList[data-compact] > .galaxy-plan { padding: 0; }
+
+#modal #roomList :is(.growth-prize,.growth-path) {
+  margin: 0;
+  padding: var(--space-panel);
+  border-radius: var(--radius-card);
+  text-align: start;
+  background: color-mix(in srgb,var(--color-action-primary) 10%,var(--color-surface-page));
+}
+#modal#modal #roomList .growth-prize {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--space-related) var(--space-action);
+  color: var(--color-reward);
+  background: color-mix(in srgb,var(--color-reward) 10%,var(--color-surface-page));
+}
+:is(#main .shop-galaxy-body,#modal #roomList) :is(.growth-prize,.growth-unlock) svg:not(.ui-icon) {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+:is(#main .shop-galaxy-body,#modal #roomList) :is(.growth-prize,.growth-unlock) b {
+  display: block;
+  margin-block-start: var(--space-caption);
+  font-size: var(--type-item-title);
+  line-height: var(--line-height-145);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:is(#main .shop-galaxy-body,#modal #roomList) :is(.growth-prize,.growth-unlock) small {
+  display: block;
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .growth-unlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-action);
+  text-align: start;
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .galaxy-expansion .growth-unlock {
+  margin-block-end: var(--space-action);
+  padding: var(--space-related) var(--space-action);
+  background: color-mix(in srgb,var(--color-action-primary) 7%,transparent);
+  border-radius: var(--radius-field);
+}
+:is(#main .shop-galaxy-body,#modal #roomList) .galaxy-expansion .growth-unlock b {
+  margin: 0;
+  font-size: var(--text-body);
+}
+#main#main .shop-galaxy-body .galaxy-expansion { gap: 0; }
+#main .shop-galaxy-body .expansion-preview {
+  padding-inline-start: calc(var(--space-panel) * 2);
+  padding-block-end: var(--space-action);
+  line-height: var(--line-height-160);
+}
+/* The track follows the height of the current card, including wrapped text. */
+#modal #roomList .growth-path:has(.galaxy-milestones) {
+  position: relative;
+  overflow: visible;
+  padding-inline-start: calc(var(--space-panel) + var(--space-section));
+}
+#modal #roomList .galaxy-milestones {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: calc(var(--space-panel) + var(--space-caption));
+  inset-block-start: calc(var(--space-panel) + var(--type-section-title) * var(--line-height-140) / 2);
+  inset-block-end: calc(-1 * (var(--space-panel) + var(--space-related) + var(--space-action) + var(--type-section-title) * var(--line-height-140) / 2));
+  width: 2px;
+  color: var(--color-action-primary);
+  background: linear-gradient(currentColor, color-mix(in srgb,currentColor 28%,transparent));
+  pointer-events: none;
+}
+#modal #roomList .galaxy-milestones::before,
+#modal #roomList .galaxy-milestones::after,
+#modal #roomList .galaxy-milestones i {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  border-radius: var(--radius-pill);
+  width: var(--space-related);
+  height: var(--space-related);
+  background: currentColor;
+}
+#modal #roomList .galaxy-milestones::before {
+  width: var(--space-action);
+  height: var(--space-action);
+  box-shadow: 0 0 0 var(--space-caption) color-mix(in srgb,currentColor 18%,transparent);
+}
+#modal #roomList .galaxy-milestones::after {
+  inset-block-start: 100%;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  background: var(--color-surface-raised);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.reduce-motion,.simple-effects) #roomList .galaxy-milestones i {
+    animation: galaxy-current-ring var(--motion-story-shimmer) var(--motion-easing-settle) infinite;
+  }
+}
+@keyframes galaxy-current-ring {
+  from { transform: scale(1.5); opacity: .42; }
+  80%, to { transform: scale(3); opacity: 0; }
+}
+#modal#modal #roomList .growth-prices > button {
+  height: 100%;
+  padding-block: var(--space-related);
+  font-size: var(--text-body);
+  font-weight: var(--type-weight-semibold);
+}
+#modal#modal #roomList .growth-prices > button:disabled :is(span,small) {
+  color: var(--color-text-reading);
+}
+#modal#modal #roomList .growth-prize > button {
+  font-size: var(--text-body);
+  min-height: var(--size-action-large);
+}
+#modal#modal #roomList[data-compact] :is(small,[data-card-part="meta"]) {
+  font-size: var(--type-metadata);
+  line-height: var(--line-height-150);
+}
+#modal#modal #roomList[data-compact] .growth-prices button small {
+  font-size: var(--text-label);
+}
+#modal#modal #roomList[data-compact] .growth-path .galaxy-current b,
+#modal#modal #roomList[data-compact] .expansion-preview > b {
+  text-wrap: balance;
+  font-size: var(--type-section-title);
+  line-height: var(--line-height-140);
+}
+#modal#modal #roomList .growth-prices button > span { word-break: keep-all; }
+#modal#modal #roomList .chapter-list-row b { font-size: var(--type-item-title); }
+#modal#modal #roomList :is(.gl-goals,.room-next-unlocks,.room-chapter-body > p) {
+  font-size: var(--text-body);
+  line-height: var(--line-height-160);
+}
+#modal #roomList .galaxy-archive > summary { list-style: none; }
+#modal #roomList .galaxy-archive > summary::-webkit-details-marker { display: none; }
+#modal #roomList .galaxy-archive > summary::after { content: none; }
+#modal #roomList .galaxy-archive[open] > summary [data-icon=next] { transform: rotate(90deg); }
+#modal#modal #roomList > .galaxy-stories { padding: 0; gap: 0; }
+:is(#main .shop-galaxy-body,#modal #roomList) .growth-unlock .furniture-art {
+  stroke: var(--color-action-primary);
+  stroke-width: 1.5;
+  --furniture-highlight: color-mix(in srgb,var(--color-action-primary) 22%,transparent);
+}
+@media (max-width: 460px) {
+  #modal#modal:lang(en) #roomList .growth-prize { grid-template-columns: auto minmax(0,1fr); }
+  #modal:lang(en) #roomList .growth-prize > button { grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 374px) {
+  #modal#modal #roomList .growth-prize { grid-template-columns: auto minmax(0,1fr); }
+  #modal #roomList .growth-prize > button { grid-column: 1 / -1; width: 100%; }
+}
+
+#modal#modal #roomList .room-decades details.room-plan-more {
+  padding: 0;
+  background: transparent;
+}
+#modal#modal #roomList .room-plan-more > summary {
+  padding-inline: 0;
+  min-block-size: var(--size-primary-touch-target);
+  color: var(--color-action-primary);
+}
+#modal#modal #roomList .room-plan-more > summary > span { flex: 1; text-align: start; }
+#modal#modal #roomList .room-plan-more > summary::after { content: none; }
+#modal#modal #roomList .room-plan-more > summary { margin-inline-start: 0; }
+#modal#modal #roomList .room-decades > .room-plan-more > summary {
+  padding-inline-start: calc(var(--space-panel) + var(--space-related));
+}
+#modal#modal #roomList .room-plan-more > summary b { font-size: var(--text-body); }
+
+#modal .economy-book #roomList :is(details,p) { margin: 0; }
+#modal#modal .economy-book #roomList > .galaxy-plan { background: var(--color-surface-raised); border-radius: var(--radius-card); }
+#modal .economy-book #roomList .growth-levels td small {
+  display: block;
+  font-size: var(--text-label);
+  color: var(--color-text-secondary);
+}
+#modal #roomList .growth-path .galaxy-current header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-caption) var(--space-action);
+}
+#modal #roomList .growth-path .galaxy-current > p {
+  margin: var(--space-related) 0 0;
+  line-height: var(--line-height-160);
+  word-break: keep-all;
+  text-wrap: balance;
+}

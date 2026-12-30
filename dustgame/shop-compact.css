@@ -1,0 +1,92 @@
+/* UX 14-3 작은 상점 정리: 확장 카드 한 줄 접기, 상점 분류 탭 고정, 미획득 설치물 한 줄 목록 */
+#main .shop-galaxy-fold { padding: 0; gap: 0; }
+#main .shop-galaxy-disclosure > summary.shop-galaxy-line {
+  display: flex; align-items: center; gap: var(--space-action);
+  min-block-size: var(--size-reading-target); padding: var(--space-action) var(--space-panel);
+  cursor: pointer; list-style: none;
+}
+#main .shop-galaxy-line::-webkit-details-marker { display: none; }
+#main .shop-galaxy-line > span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-caption); }
+#main .shop-galaxy-line b { display: block; color: var(--color-text-primary); font-size: var(--type-item-title); font-weight: var(--type-weight-semibold); }
+#main .shop-galaxy-line > .ui-icon:first-child { flex: 0 0 auto; color: var(--color-text-secondary); }
+#main .shop-galaxy-line > span > small { color: var(--color-text-secondary); font-size: var(--type-metadata); font-weight: var(--type-weight-regular); }
+#main .shop-galaxy-line > .ui-icon:last-child { flex: 0 0 auto; transition: transform var(--motion-duration-short3) var(--motion-easing-standard); }
+#main .shop-galaxy-disclosure[open] > .shop-galaxy-line > .ui-icon:last-child { transform: rotate(90deg); }
+#main .shop-galaxy-price { word-break: keep-all; }
+#main .shop-galaxy-disclosure[open] > .shop-galaxy-line .shop-galaxy-price { display: none; }
+#main .shop-galaxy-disclosure > .shop-galaxy-body { padding: 0 var(--space-panel) var(--space-panel); }
+#main .shop-galaxy-fold > .shop-galaxy-body:empty { display: none; }
+
+#main .fairy-shop-card { padding-block: var(--space-action); }
+
+/* 앱(viewport-fit=cover)에서는 상태 표시줄 아래에 고정한다. */
+#main .shop-tabs {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 4;
+  background: transparent;
+  padding-top: var(--space-related);
+}
+/* 목록이 탭 뒤를 지나는 동안만 글자를 가린다. */
+/* 고정 중에는 탭 위 상태 표시줄 영역도 같은 색으로 덮는다(탭 줄은 overflow로 잘리므로 그림자 사용). */
+#main .shop-tabs.is-pinned {
+  background: var(--color-glass-overlay);
+  box-shadow: 0 calc(-1 * env(safe-area-inset-top, 0px)) 0 0 var(--color-glass-overlay);
+  /* 흐림이 닿지 않는 영역이라 같은 색을 불투명하게 쓴다(지원하지 않는 브라우저는 위 줄 유지). */
+  box-shadow: 0 calc(-1 * env(safe-area-inset-top, 0px)) 0 0 rgb(from var(--color-glass-overlay) r g b / 1);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #main .shop-tabs.is-pinned {
+    background: var(--color-surface-page);
+    box-shadow: 0 calc(-1 * env(safe-area-inset-top, 0px)) 0 0 var(--color-surface-page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+#main #shopPanel .furniture-grid { gap: var(--space-related); }
+#main #shopPanel .furniture-card-compact {
+  display: flex; align-items: center; gap: var(--space-related);
+  padding: var(--space-caption) var(--space-related) var(--space-caption) var(--space-caption); min-height: 0;
+  border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+}
+#main #shopPanel .furniture-compact-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-action);
+  min-block-size: var(--size-reading-target); padding: var(--space-related);
+}
+#main #shopPanel .furniture-compact-art { flex: 0 0 auto; display: grid; place-items: center; inline-size: calc(var(--size-furniture-art) * 1.4); block-size: calc(var(--size-furniture-art) * 1.4); }
+#main #shopPanel .furniture-compact-art > svg { inline-size: 100%; block-size: 100%; }
+#main #shopPanel .furniture-compact-copy { flex: 1; min-width: 0; display: grid; gap: var(--space-caption); justify-items: start; }
+#main #shopPanel .furniture-compact-copy > b { font-size: var(--type-item-title); font-weight: var(--type-weight-semibold); }
+#main #shopPanel .furniture-compact-copy > p { margin: 0; color: var(--color-text-secondary); font-size: var(--type-metadata); line-height: var(--line-height-150); word-break: keep-all; }
+#main #shopPanel .furniture-compact-claim { flex: 0 0 auto; width: auto; margin: 0; }
+#main #shopPanel .furniture-compact-story {
+  flex: 0 0 var(--size-reading-target); min-inline-size: var(--size-reading-target);
+  min-block-size: var(--size-reading-target); display: grid; place-items: center;
+  padding: 0; border-radius: var(--radius-button);
+  color: var(--color-button-on-neutral); background: var(--color-button-neutral);
+}
+#main #shopPanel .furniture-card-compact button:focus-visible { outline: 2px solid var(--color-focus); }
+@media (hover: hover) {
+  #main #shopPanel .furniture-compact-story:hover { color: var(--color-text-primary); background: var(--color-button-neutral-hover); }
+}
+#main #shopPanel .furniture-compact-story:active { background: var(--color-button-neutral-pressed); }
+@media (max-width: 360px) {
+  #main #shopPanel .furniture-compact-main { gap: var(--space-related); }
+  /* 영어는 이름과 효과가 길어 받기 버튼을 글 아래로 내린다. */
+  :lang(en) #main #shopPanel .furniture-card-compact:has(> .furniture-compact-claim) { flex-wrap: wrap; }
+  :lang(en) #main #shopPanel .furniture-card-compact:has(> .furniture-compact-claim) > .furniture-compact-main { flex-basis: calc(100% - var(--size-reading-target) - var(--space-related)); }
+  :lang(en) #main #shopPanel .furniture-compact-claim { order: 1; margin-inline-start: auto; }
+}
+#main .shop-tabs [role="tab"] { word-break: keep-all; }
+
+/* 목록을 거르는 버튼은 도감·앨범과 같은 13px. 좁은 영어 화면은 글자 길이만큼 칸을 나눠 긴 이름이 넘치지 않게 한다. */
+#main .furniture-filters.selection-filters > .filter-choice { font-size: var(--text-label); }
+@media (max-width: 25rem) {
+  #main:lang(en) .furniture-filters.selection-filters { display: flex; }
+  #main:lang(en) .furniture-filters.selection-filters > .filter-choice { flex: 1 1 auto; }
+}
+
+/* 확장과 모아 카드는 ‘은하계 꾸미기’ 탭의 첫 줄이다. 탭은 다른 메뉴처럼 화면 맨 위에 둔다. */
+#main #shopPanel > :is(.upgrade-card, .fairy-shop-card) { margin-block: 0 var(--space-action); }

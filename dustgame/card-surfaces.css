@@ -1,0 +1,245 @@
+/* Card surface contract: explicit roles only. Repeated root ID matches
+   specificity of existing two-ID screen layout selectors. */
+:is(#main#main, #modal#modal) :is([data-card-surface="card"], [data-card-surface="group"], [data-card-surface="muted"], [data-card-surface="surface"]):not(.needs-review, .progress-complete, .is-new, [aria-selected="true"], [aria-pressed="true"]) {
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-card-edge);
+}
+:is(#main#main, #modal#modal) :is([data-card-surface="card"], [data-card-surface="group"]):not(.needs-review, .progress-complete, .is-new, [aria-selected="true"], [aria-pressed="true"]) {
+  background-color: var(--card-surface-background, var(--color-surface-raised));
+  border-radius: var(--radius-card);
+}
+:is(#main#main, #modal#modal) [data-card-surface="muted"]:not(.needs-review, .progress-complete, .is-new, [aria-selected="true"], [aria-pressed="true"]) {
+  background-color: var(--color-surface-panel);
+  border-radius: var(--radius-card);
+}
+:is(#main#main, #modal#modal) [data-card-surface="row"] {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-flat);
+  box-shadow: none;
+}
+
+/* Preserve chapter status and hover when the independent card owns its surface. */
+[data-card-item][data-card-surface="card"].is-unread {
+  --card-surface-background: var(--color-reward-surface);
+}
+/* Story lists: the card owns the edge, and only the row under the pointer
+   owns feedback. A direct list of chapter rows fills its parent card. */
+:is(#main#main, #modal#modal) [data-card-list=divided][data-card-surface="group"]:has(> [data-card-item]):not(:has(> :not([data-card-item]))) {
+  padding-inline: 0;
+}
+:is(#main#main, #modal#modal) [data-card-list=divided][data-card-surface="group"]:has(> [data-card-item]):not(:has(> :not([data-card-item]))) > [data-card-item] {
+  padding-inline: var(--space-panel);
+  inline-size: 100%;
+  margin-inline: 0;
+}
+:is(#main#main, #modal#modal) [data-card-list=divided][data-card-surface="group"]:has(> [data-card-item]):not(:has(> :not([data-card-item]))) > [data-card-item]:first-child {
+  border-start-start-radius: var(--radius-card);
+  border-start-end-radius: var(--radius-card);
+}
+:is(#main#main, #modal#modal) [data-card-list=divided][data-card-surface="group"]:has(> [data-card-item]):not(:has(> :not([data-card-item]))) > [data-card-item]:last-child {
+  border-end-start-radius: var(--radius-card);
+  border-end-end-radius: var(--radius-card);
+}
+:is(#main#main, #modal#modal) .star-news-group > button.star-link:first-child {
+  border-start-start-radius: var(--radius-card);
+  border-end-start-radius: var(--radius-card);
+}
+
+:is(#main#main, #modal#modal) .star-favorite-group > [data-card-surface="row"]:first-child {
+  border-start-start-radius: var(--radius-card);
+  border-start-end-radius: var(--radius-card);
+}
+
+/* A stored star has no furniture action below the preference row. */
+:is(#main#main, #modal#modal) .star-favorite-group > [data-card-surface="row"]:only-child {
+  border-radius: var(--radius-card);
+}
+
+/* Shared actionable card surfaces: every eligible card and row uses the
+   same state colors and press scale. Hover never scales. A group with only
+   one actionable row scales its outer surface instead of the inner row,
+   so the outline and pressed background move together. */
+:is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]) {
+  scale: 1;
+  transition: none;
+}
+:is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"]))[data-card-press] {
+  background-color: var(--color-surface-pressed);
+}
+@media (hover: hover) {
+  html:not([data-card-pointer="direct"]) :is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):hover:not([data-card-press]) {
+    background-color: var(--color-surface-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]) {
+    transition: scale var(--motion-button-release), background-color var(--motion-button-state),
+      border-color var(--motion-button-state), box-shadow var(--motion-button-state);
+  }
+  @media (hover: hover) {
+    html:not(.reduce-motion, .simple-effects, [data-card-pointer="direct"]) :is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):hover:not([data-card-press]) {
+      transition: scale var(--motion-button-release), background-color var(--motion-button-hover),
+        border-color var(--motion-button-hover), box-shadow var(--motion-button-hover);
+    }
+  }
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"]))[data-card-press] {
+    transition: scale var(--motion-button-press), background-color var(--motion-button-press),
+      border-color var(--motion-button-press), box-shadow var(--motion-button-press);
+  }
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"]))[data-card-press] {
+    scale: var(--motion-button-scale);
+  }
+  /* A one-row group has one visual surface. Move its edge with the row.
+     Multi-row lists keep the outer edge and only scale the pressed item. */
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) [data-card-surface="group"]:has(> :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):only-child) {
+    transition: scale var(--motion-button-release);
+  }
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) [data-card-surface="group"]:has(> :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):only-child[data-card-press]) {
+    scale: var(--motion-button-scale);
+    transition: scale var(--motion-button-press);
+  }
+  html:not(.reduce-motion, .simple-effects) :is(#main#main, #modal#modal) [data-card-surface="group"]:has(> :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):only-child) > :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):not(:disabled, [aria-disabled="true"], .is-locked, .is-selected, .selected, .active, .progress-complete, [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):only-child[data-card-press] {
+    scale: 1;
+  }
+}
+:is(#main#main, #modal#modal) :is(button, summary):is([data-card-surface="card"], [data-card-surface="row"], [data-card-item]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Content roles are independent from the outer surface. No implicit heading,
+   paragraph or descendant-button selection: art and special states opt out. */
+:is(#main#main, #modal#modal) [data-card-part="title"] {
+  font-size: var(--type-item-title);
+  font-weight: var(--type-weight-bold);
+  line-height: var(--line-height-145);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:is(#main#main, #modal#modal) [data-card-part="description"] {
+  font-size: var(--text-body);
+  line-height: var(--line-height-160);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:is(#main#main, #modal#modal) [data-card-part="meta"] {
+  font-size: var(--type-metadata);
+  line-height: var(--line-height-150);
+  overflow-wrap: anywhere;
+}
+:is(#main#main, #modal#modal) [data-card-part="media"] { min-inline-size: 0; }
+:is(#main#main, #modal#modal) [data-card-part="actions"] {
+  gap: var(--space-related);
+  flex-wrap: wrap;
+}
+:is(#main#main, #modal#modal) :is([data-card-part="action"], [data-card-part="footer"]) {
+  min-block-size: var(--size-reading-target);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Preserve each component's grid/flex direction and original alignment. */
+:is(#main#main, #modal#modal) [data-card-layout="related"] { gap: var(--space-related); }
+:is(#main#main, #modal#modal) [data-card-layout="action"] { gap: var(--space-action); }
+
+/* A section heading can introduce several items inside a group. */
+/* 한 제품의 공통 뼈대: 전체 화면 창은 이름과 상관없이 같은 어두운 바탕을 쓰고 카드는 한 단계 밝게 둔다.
+   창 이름을 하나씩 적지 않는다. 짧은 확인 창(compact)은 떠 있는 카드라 밝은 면을 유지한다. */
+#modal[data-presentation="page"] > .modal-card { background: var(--color-surface-panel); }
+#modal[data-presentation="page"] > .modal-card > .modal-body > :first-child,
+#modal[data-presentation="page"] .guide-content > #goalPanel { margin-block-start: 0; }
+:is(#main#main, #modal#modal) .needs-review:is([data-card-surface="card"], [data-card-surface="group"], .theme-card) { border-radius: var(--radius-card); }
+:is(#main#main, #modal#modal) [data-section-title] {
+  font-size: var(--type-section-title);
+  font-weight: var(--type-weight-bold);
+  line-height: var(--line-height-145);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+/* Preserve the large action variant and the divider owned by a grouped list. */
+:is(#main#main, #modal#modal) [data-card-part="action"].action-large {
+  min-block-size: var(--size-action-large);
+}
+:is(#main#main, #modal#modal) [data-card-list=divided] > * + [data-card-surface="row"] {
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+/* QA-033: the stored-pair card also renders in #main (storage), so the stack spacing is not dialog-only. */
+:is(#main, #modal) [data-card-stack] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-panel);
+  text-align: start;
+}
+:is(#main, #modal) [data-card-stack] > * { margin: 0; }
+#main [data-card-stack] { margin-block-end: var(--space-grid); }
+
+#modal [data-card-list=cards] {
+  display: grid;
+  gap: var(--space-related);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#modal [data-card-list=cards] > [data-card-item] { padding-inline: var(--space-panel); }
+
+/* 화면 탭은 모두 이 모양 하나를 쓴다: 글자만, 14px, 높이 48px, 같은 밑줄. 상점의 상단 고정과 배경은 shop-compact.css가 맡는다. */
+:is(#main#main, #modal#modal) .page-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-caption);
+  border-bottom: 1px solid var(--color-glass-edge);
+}
+:is(#main#main, #modal#modal) .page-tabs > button {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-caption);
+  min-inline-size: 0;
+  min-block-size: var(--size-action-large);
+  margin: 0;
+  padding: var(--space-related) var(--space-caption);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-tab);
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  font-weight: var(--type-weight-medium);
+  line-height: var(--line-height-150);
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+}
+:is(#main#main, #modal#modal) .page-tabs > button:is([aria-selected="true"], [aria-pressed="true"]) {
+  border-bottom-color: var(--color-accent-highlight);
+  color: var(--color-text-primary);
+  font-weight: var(--type-weight-bold);
+}
+@media (hover: hover) {
+  :is(#main#main, #modal#modal) .page-tabs > button:is([aria-selected="false"], [aria-pressed="false"]):hover {
+    border-bottom-color: var(--color-border-control);
+    color: var(--color-text-primary);
+  }
+}
+@media (min-width: 48rem) {
+  #main#main .page-tabs { gap: var(--space-panel); }
+  #main#main .page-tabs > button { flex-grow: 0; }
+}
+
+/* 펼치는 줄은 두 가지뿐이다. 카드 전체가 펼침 줄이면 data-disclosure="card"(16px·700·최소 56px),
+   카드 안의 한 줄이면 아래 안쪽형(14px·600·최소 44px). 아이콘과 진행 막대가 있으면 내용만큼 높아진다. */
+:is(#main#main, #modal#modal, #modal#modal #roomList[data-compact]) [data-disclosure="card"][data-disclosure] > summary { min-block-size: 3.5rem; }
+:is(#main#main, #modal#modal) [data-disclosure="card"] > summary :is(b, h3) {
+  font-size: var(--type-item-title);
+  font-weight: var(--type-weight-bold);
+}
+:is(#main#main, #modal#modal) :is(.ui-disclosure:not([data-disclosure]), .journey-history, .memory-guide, .license-item, .postcard-about) > summary {
+  min-block-size: var(--size-reading-target);
+  font-size: var(--text-body);
+  font-weight: var(--type-weight-semibold);
+}
+:is(#main#main, #modal#modal) .license-item > summary small { font-size: var(--type-metadata); }
