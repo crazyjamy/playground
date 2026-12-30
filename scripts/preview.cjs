@@ -18,7 +18,7 @@ for(const name of fs.readdirSync('.').filter(n=>/\.(html|mjs)$/.test(n))){
  if(name==='index.html'){
   s=s.replace(/<!-- web-analytics:start -->[\s\S]*?<!-- web-analytics:end -->/,'<meta name="robots" content="noindex">')
      .replaceAll('crazyjamy.github.io/dustgame/', 'crazyjamy.github.io/playground/dustgame/')
-     .replace('<title>', '<title>[테스트] ');
+     .replace('<title>', '<title>[dev] ');
   assert(!s.includes('googletagmanager.com'));
  }
  fs.writeFileSync(name,s);
